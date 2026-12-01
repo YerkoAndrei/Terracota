@@ -211,6 +211,13 @@ public class SistemaRed : StartupScript
         string buffer;
         try
         {
+            // Queda a la espera
+            while (udp == null)
+            {
+                await Task.Delay(10);
+                return;
+            }
+
             var resultado = await udp.ReceiveAsync();
             buffer = Encoding.Unicode.GetString(resultado.Buffer);
         }
