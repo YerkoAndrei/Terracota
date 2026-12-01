@@ -1,6 +1,6 @@
 !ColliderShapeAsset
 Id: 65af9b85-2cc6-4dcb-9772-d9395b9d5a55
-SerializedVersion: {Stride: 3.0.0.0}
+SerializedVersion: {Stride: 4.0.0.0}
 Tags: []
 ColliderShapes:
     6882bc84167ce9bc9d6ebc490f8be7e7: !ConvexHullColliderShapeDesc
@@ -12,13 +12,7 @@ ColliderShapes:
         Scaling: {X: 1.0, Y: 1.0, Z: 1.0}
         Margin: 0.04
         Decomposition:
-            Depth: 4
-            PosSampling: 10
-            AngleSampling: 10
-            PosRefine: 5
-            AngleRefine: 5
-            Alpha: 0.01
-            Threshold: 0.01
+            MaxRecursionDepth: 4
             Enabled: true
     cc7a097f52f89c6de570cff8f4b9177c: !ConvexHullColliderShapeDesc
         ConvexHulls: null
@@ -29,13 +23,7 @@ ColliderShapes:
         Scaling: {X: 1.0, Y: 1.0, Z: 1.0}
         Margin: 0.04
         Decomposition:
-            Depth: 1
-            PosSampling: 10
-            AngleSampling: 10
-            PosRefine: 5
-            AngleRefine: 5
-            Alpha: 0.01
-            Threshold: 0.01
+            MaxRecursionDepth: 1
             Enabled: true
     9032b3c7421fe1621cf284c6a17f4913: !ConvexHullColliderShapeDesc
         ConvexHulls: null
@@ -46,11 +34,5 @@ ColliderShapes:
         Scaling: {X: 1.0, Y: 1.0, Z: 1.0}
         Margin: 0.04
         Decomposition:
-            Depth: 1
-            PosSampling: 10
-            AngleSampling: 10
-            PosRefine: 5
-            AngleRefine: 5
-            Alpha: 0.01
-            Threshold: 0.01
+            MaxRecursionDepth: 1
             Enabled: true

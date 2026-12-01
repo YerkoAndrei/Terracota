@@ -1,8 +1,8 @@
 !GraphicsCompositorAsset
 Id: dd006137-0769-46d0-9fad-d32f87dc48ea
-SerializedVersion: {Stride: 3.1.0.1}
+SerializedVersion: {Stride: 3.1.0.3}
 Tags: []
-Archetype: 823a81bf-bac0-4552-9267-aeed499c40df:DefaultGraphicsCompositorLevel10
+Archetype: 823a81bf-bac0-4552-9267-aeed499c40df:/Stride.Engine/DefaultGraphicsCompositorLevel10
 Cameras:
     de2e75c3b2b23e54162686363f3f138e:
         Id: 9f373eee-c85c-45b0-9b02-82451f709476
@@ -64,7 +64,7 @@ RenderFeatures:
                 EffectName: StrideForwardShadingEffect.ShadowMapCasterCubeMap
             106341b76db9fcda6a033dad16aa708b: !Stride.Rendering.MeshTransparentRenderStageSelector,Stride.Rendering
                 OpaqueRenderStage: ref!! 9c8d8be1-b6fc-4cf5-9047-f1b2aed94d17
-                EffectName: StrideForwardShadingEffect.ShadowMapCaster
+                EffectName: StrideForwardShadingEffect.ZPrepass
         PipelineProcessors:
             d70f5aee0616e4ab25081ceaf643290c: !Stride.Rendering.MeshPipelineProcessor,Stride.Rendering
                 TransparentRenderStage: ref!! 0c18fde9-2246-4be3-99f4-124103292b0d
@@ -112,21 +112,21 @@ RenderFeatures:
             11c8b8ccb522e3cd1dd6688016062a6d: !Stride.Rendering.SimpleGroupToRenderStageSelector,Stride.Rendering
                 RenderStage: ref!! 72fed79e-ddf4-4888-8e79-157d1047bbdd
                 EffectName: Test
-    93933ad00d0c357d4915ad462cbfd04c: !Stride.Rendering.UI.UIRenderFeature,Stride.UI
+    93933ad00d0c357d4915ad462cbfd04c*: !Stride.Rendering.UI.UIRenderFeature,Stride.UI
         RenderStageSelectors:
             14a071694411235038a102ac3794bb4d: !Stride.Rendering.SimpleGroupToRenderStageSelector,Stride.Rendering
                 RenderGroup*: Group0, Group1, Group2, Group3, Group4, Group5, Group6, Group7, Group8, Group9, Group10, Group11, Group12, Group13, Group14, Group15, Group16, Group17, Group18, Group19, Group20, Group21, Group22, Group23, Group24, Group25, Group26, Group27, Group28, Group29
                 RenderStage*: ref!! 0c18fde9-2246-4be3-99f4-124103292b0d
                 EffectName: Test
-            d7e5d97f23388562f5501b9caed60c79*: !Stride.Rendering.SimpleGroupToRenderStageSelector,Stride.Rendering
+            d7e5d97f23388562f5501b9caed60c79: !Stride.Rendering.SimpleGroupToRenderStageSelector,Stride.Rendering
                 RenderGroup: Group30
                 RenderStage: ref!! 45dffc0d-b245-40a0-b901-1d171d872112
                 EffectName: null
-            cb1c0c2f75cd2ea6384e62517a3231a7*: !Stride.Rendering.SimpleGroupToRenderStageSelector,Stride.Rendering
+            cb1c0c2f75cd2ea6384e62517a3231a7: !Stride.Rendering.SimpleGroupToRenderStageSelector,Stride.Rendering
                 RenderGroup: Group31
                 RenderStage: ref!! 45dffc0d-b245-40a0-b901-1d171d872112
                 EffectName: null
-    9013eab3ea0ef6c98bf133b86c173d45: !Stride.Particles.Rendering.ParticleEmitterRenderFeature,Stride.Particles
+    9013eab3ea0ef6c98bf133b86c173d45*: !Stride.Particles.Rendering.ParticleEmitterRenderFeature,Stride.Particles
         RenderStageSelectors:
             af1bd241305893ef8ff7952184e1cb0b: !Stride.Particles.Rendering.ParticleEmitterTransparentRenderStageSelector,Stride.Particles
                 OpaqueRenderStage: ref!! 72fed79e-ddf4-4888-8e79-157d1047bbdd
@@ -153,7 +153,6 @@ SharedRenderers:
             Enabled: false
             RequiredApis: {}
             Overlays: {}
-            RequestPassthrough: false
         SubsurfaceScatteringBlurEffect: null
         MSAALevel*: X2
         MSAAResolver:
@@ -177,7 +176,6 @@ SharedRenderers:
             Enabled: false
             RequiredApis: {}
             Overlays: {}
-            RequestPassthrough: false
         SubsurfaceScatteringBlurEffect: null
         MSAALevel: None
         MSAAResolver: {}
