@@ -1,41 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
-
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
-    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
-    <StrideGraphicsApi>OpenGL</StrideGraphicsApi>
-    <ApplicationIcon>Resources\Ícono.ico</ApplicationIcon>
-    <OutputType>WinExe</OutputType>
-    <RootNamespace>Terracota</RootNamespace>
-
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Terracota.Linux</RootNamespace>
     <OutputPath>..\Bin\Linux\$(Configuration)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-
-    <!-- Force msbuild to check to rebuild this assembly instead of letting VS IDE guess -->
     <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>
-
-    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
-    <SelfContained>true</SelfContained>
-    
-    <!-- Nombre ejecutable -->
-    <AssemblyName>Terracota</AssemblyName>
-    <Authors>YerkoAndrei</Authors>
-    <Version>1.1</Version>
+    <StrideCurrentPackagePath>$(MSBuildThisFileDirectory)..\Terracota\Terracota.Proyecto.sdpkg</StrideCurrentPackagePath>
+    <StridePlatform>Linux</StridePlatform>
   </PropertyGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\Terracota\Terracota.Proyecto.csproj" />
   </ItemGroup>
-
-  <!-- Borra archivos innecesarios -->
-  <Target Name="PostPublish" AfterTargets="Publish">
-    <ItemGroup>
-      <Borrar Include="$(PublishDir)*.pdb" />
-      <Borrar Include="$(PublishDir)*.xml" />
-      
-      <!-- SOs que no se usan -->
-      <Borrar Include="$(PublishDir)libstridevr.so" />
-    </ItemGroup>
-    <Delete Files="@(Borrar)" />
-  </Target>
+  <ItemGroup>
+    <StridePackageUpgradeRecord Include="Stride" Version="4.5.4-nightly.20261120.112" />
+  </ItemGroup>
 </Project>

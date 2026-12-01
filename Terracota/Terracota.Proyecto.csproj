@@ -1,15 +1,20 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net8.0</TargetFrameworks>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>Terracota</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Stride.Engine" Version="4.2.0.2232" />
-    <PackageReference Include="Stride.Video" Version="4.2.0.2232" />
-    <PackageReference Include="Stride.Physics" Version="4.2.0.2232" />
-    <PackageReference Include="Stride.Particles" Version="4.2.0.2232" />
-    <PackageReference Include="Stride.UI" Version="4.2.0.2232" />
-    <PackageReference Include="Stride.Shaders.Compiler" Version="4.2.0.2232" />
-    <PackageReference Include="Stride.Core.Assets.CompilerApp" Version="4.2.0.2232" IncludeAssets="build;buildTransitive" />
+    <PackageReference Include="Stride.Engine" Version="4.5.4-nightly.20261120.112" />
+    <PackageReference Include="Stride.Audio" Version="4.5.4-nightly.20261120.112" />
+    <PackageReference Include="Stride.Video" Version="4.5.4-nightly.20261120.112" />
+    <PackageReference Include="Stride.Physics" Version="4.5.4-nightly.20261120.112" />
+    <PackageReference Include="Stride.Particles" Version="4.5.4-nightly.20261120.112" />
+    <PackageReference Include="Stride.UI" Version="4.5.4-nightly.20261120.112" />
+    <PackageReference Include="Stride.Shaders.Compiler" Version="4.3.0.2507" />
+    <PackageReference Include="Stride.AssetCompiler" Version="4.5.4-nightly.20261120.112" IncludeAssets="build;buildTransitive" />
+  </ItemGroup>
+  <ItemGroup>
+    <StridePackageUpgradeRecord Include="Stride" Version="4.5.4-nightly.20261120.112" />
   </ItemGroup>
 </Project>
