@@ -37,7 +37,7 @@ public class SistemaRed : StartupScript
     private static int pingAcumulado;
     private static int ping;
 
-    private static Timer temporizador;
+    private static System.Timers.Timer temporizador;
     private static Stopwatch reloj;
 
     public override void Start()
@@ -53,7 +53,7 @@ public class SistemaRed : StartupScript
 
     private static void CrearTemporizador()
     {
-        temporizador = new Timer(1000 / velocidadRed);
+        temporizador = new System.Timers.Timer(1000 / velocidadRed);
         temporizador.Elapsed += ActualizarRed;
         temporizador.AutoReset = true;
         temporizador.Enabled = true;
