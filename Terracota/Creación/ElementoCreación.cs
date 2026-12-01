@@ -7,6 +7,7 @@ using Stride.Physics;
 using Stride.Rendering;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class ElementoCreación : StartupScript
@@ -32,7 +33,7 @@ public class ElementoCreación : StartupScript
         cuerpo.Collisions.CollectionChanged += CalcularColisiones;
         posiciónInicial = ObtenerPosición();
         rotaciónInicial = ObtenerRotación();
-                
+
         // Obtiene materiales (Deben estar marcados en instancia, no modelos)
         materiales = new Dictionary<string, MaterialInstance>();
         foreach (var modelo in modelos)
@@ -49,7 +50,7 @@ public class ElementoCreación : StartupScript
     private void CalcularColisiones(object sender, TrackingCollectionChangedEventArgs args)
     {
         // Solo marca el bloque actual
-        if(!moviendo)
+        if (!moviendo)
             return;
 
         if (EsPosibleColocar())
@@ -100,7 +101,7 @@ public class ElementoCreación : StartupScript
     }
 
     public bool EsPosibleColocar()
-    {        
+    {
         var colisionesSinBase = cuerpo.Collisions.Where(o => !o.ColliderA.Entity.Name.Contains("Sensor") &&
                                                              !o.ColliderB.Entity.Name.Contains("Sensor") &&
                                                              !o.ColliderA.Entity.Name.Contains("Fortaleza") &&

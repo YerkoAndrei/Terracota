@@ -5,6 +5,7 @@ using Stride.Audio;
 using Stride.Core.Mathematics;
 
 namespace Terracota;
+
 using static Utilidades;
 using static Constantes;
 
@@ -57,17 +58,17 @@ public class SistemaSonido : StartupScript
     public override void Start()
     {
         instancia = this;
-        
+
         melodía = músicaMelodía.CreateInstance();
         perscusión = músicaPercusión.CreateInstance();
-        
+
         inicio = sonidoInicio.CreateInstance();
         victoria = sonidoVictoria.CreateInstance();
-        
+
         // Interfaz
         botónEntra = sonidoBotónEntra.CreateInstance();
         botónSale = sonidoBotónSale.CreateInstance();
-        
+
         // Cañón
         cañonazo = sonidoCañonazo.CreateInstance();
         cañónVertical = sonidoCañónVertical.CreateInstance();
@@ -86,7 +87,7 @@ public class SistemaSonido : StartupScript
 
         melodía.Volume = 0;
         perscusión.Volume = 0;
-        
+
         melodía.IsLooping = true;
         perscusión.IsLooping = true;
 
@@ -105,7 +106,7 @@ public class SistemaSonido : StartupScript
             instancia.cambiandoMúsica = false;
             await CambiarVolumenTambores(0, ObtenerVolumen(Configuraciones.volumenMúsica), duración);
         }
-        else if(!percusión && instancia.percusiónActiva)
+        else if (!percusión && instancia.percusiónActiva)
         {
             instancia.percusiónActiva = false;
 
@@ -149,7 +150,7 @@ public class SistemaSonido : StartupScript
 
     private static async Task CambiarVolumenTambores(float inicio, float final, float duración = 0)
     {
-        if(duración == 0)
+        if (duración == 0)
             duración = 1.5f;
 
         float tiempoLerp = 0;
@@ -301,7 +302,7 @@ public class SistemaSonido : StartupScript
     {
         instancia.melodía.Volume = ObtenerVolumen(Configuraciones.volumenMúsica);
 
-        if(instancia.percusiónActiva)
+        if (instancia.percusiónActiva)
             instancia.perscusión.Volume = ObtenerVolumen(Configuraciones.volumenMúsica);
     }
 

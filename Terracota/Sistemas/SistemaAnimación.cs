@@ -7,6 +7,7 @@ using Stride.UI.Panels;
 using Stride.UI;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class SistemaAnimación : SyncScript
@@ -86,7 +87,7 @@ public class SistemaAnimación : SyncScript
                 break;
         }
 
-        if(entrando)
+        if (entrando)
         {
             instancia.margenInicio = fuera;
             instancia.margenObjetivo = original;

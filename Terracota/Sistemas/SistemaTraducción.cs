@@ -8,6 +8,7 @@ using Stride.Graphics;
 using Stride.Core.Serialization;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class SistemaTraducción : StartupScript
@@ -36,7 +37,7 @@ public class SistemaTraducción : StartupScript
             using (var reader = new StreamReader(stream))
             {
                 jsonEspañol = reader.ReadToEnd();
-            }            
+            }
         }
         using (var stream = Content.OpenAsStream(textosInglés))
         {
@@ -69,9 +70,9 @@ public class SistemaTraducción : StartupScript
 
     public static SpriteFont VerificarFuente(string texto)
     {
-        foreach(char c in texto)
+        foreach (char c in texto)
         {
-            if(!instancia.fuentePrincipal.IsCharPresent(c))
+            if (!instancia.fuentePrincipal.IsCharPresent(c))
                 return instancia.fuenteRespaldo;
         }
         return instancia.fuentePrincipal;
@@ -93,7 +94,7 @@ public class SistemaTraducción : StartupScript
                 break;
         }
 
-        if(actualizar)
+        if (actualizar)
             ActualizarTextosEscena();
     }
 

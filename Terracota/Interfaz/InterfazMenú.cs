@@ -10,6 +10,7 @@ using Stride.UI.Events;
 using Stride.UI.Panels;
 
 namespace Terracota;
+
 using static Utilidades;
 using static Constantes;
 
@@ -159,7 +160,7 @@ public class InterfazMenú : StartupScript
         BloquearBotón(btnComoHuésped, true);
 
         // Reconoce si es dirección ip
-        if(!SistemaRed.ValidarDirección(txtConexiónLAN.Text))
+        if (!SistemaRed.ValidarDirección(txtConexiónLAN.Text))
         {
             txtErrorConexión.Text = SistemaTraducción.ObtenerTraducción("errorIp");
             BloquearBotón(btnComoAnfitrión, false);
@@ -191,7 +192,7 @@ public class InterfazMenú : StartupScript
 
             animandoEspera = true;
             popupEsperando.Visibility = Visibility.Visible;
-            SistemaAnimación.AnimarElemento(animEsperando, 0.2f, true, Direcciones.abajo, TipoCurva.rápida,  AnimarEspera);
+            SistemaAnimación.AnimarElemento(animEsperando, 0.2f, true, Direcciones.abajo, TipoCurva.rápida, AnimarEspera);
         }
         else
         {
@@ -204,7 +205,7 @@ public class InterfazMenú : StartupScript
     public async void AnimarEspera()
     {
         var espera = true;
-        while(!SistemaRed.ObtenerJugando() || !animandoEspera)
+        while (!SistemaRed.ObtenerJugando() || !animandoEspera)
         {
             if (espera)
                 imgEsperando.Color = colorActivo;
@@ -222,7 +223,7 @@ public class InterfazMenú : StartupScript
             return;
 
         var solicitud = string.Empty;
-        switch(conexión.ConectarComo)
+        switch (conexión.ConectarComo)
         {
             case TipoJugador.anfitrión:
                 solicitud = SistemaTraducción.ObtenerTraducción("anfitrión");
@@ -249,7 +250,7 @@ public class InterfazMenú : StartupScript
             BloquearBotón(btnSí, true);
             BloquearBotón(btnNo, true);
 
-            var resultado =  await SistemaRed.ConectarDispositivo(conexiónPendiente.IP, conexiónPendiente.ConectarComo, false);
+            var resultado = await SistemaRed.ConectarDispositivo(conexiónPendiente.IP, conexiónPendiente.ConectarComo, false);
 
             // Abre panel y muestra error
             if (string.IsNullOrEmpty(resultado))

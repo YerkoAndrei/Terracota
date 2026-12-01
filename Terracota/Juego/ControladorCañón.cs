@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 namespace Terracota;
+
 using static Utilidades;
 using static Constantes;
 
@@ -54,7 +55,7 @@ public class ControladorCañón : SyncScript
 
         metralla = new List<ControladorBola>();
         var metrallaEncontrada = Entity.Scene.Entities.Where(o => o.Get<ControladorBola>() != null && o.Get<ControladorBola>().tipoProyectil == TipoProyectil.metralla && o.Get<ControladorBola>().tipoJugador == tipoJugador).ToArray();
-        foreach(var m in metrallaEncontrada)
+        foreach (var m in metrallaEncontrada)
         {
             metralla.Add(m.Get<ControladorBola>());
         }

@@ -10,6 +10,7 @@ using System.Diagnostics;
 using Stride.Engine;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class SistemaRed : StartupScript
@@ -64,7 +65,7 @@ public class SistemaRed : StartupScript
     {
         if (conectado && jugando)
         {
-            if(tipoJugador == TipoJugador.anfitrión)
+            if (tipoJugador == TipoJugador.anfitrión)
                 await ActualizarFísica();
             else if (tipoJugador == TipoJugador.huésped)
                 await ActualizarCañón();
@@ -81,7 +82,7 @@ public class SistemaRed : StartupScript
             // Usa la primera que comience con 192.168.
             foreach (var ip in IPSv4)
             {
-                if(ip.ToString().Contains("192.168."))
+                if (ip.ToString().Contains("192.168."))
                 {
                     IPLocalActual = ip.ToString();
                     break;
@@ -89,7 +90,7 @@ public class SistemaRed : StartupScript
             }
 
             // Si no, la última
-            if(string.IsNullOrEmpty(IPLocalActual))
+            if (string.IsNullOrEmpty(IPLocalActual))
                 IPLocalActual = IPSv4[^1].ToString();
         }
         else
@@ -106,7 +107,7 @@ public class SistemaRed : StartupScript
 
             udp = new UdpClient(puerto);
             remoto = new IPEndPoint(IPAddress.Parse(ip), puerto);
-            udp.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);            
+            udp.Client.SetSocketOption(SocketOptionLevel.Socket, SocketOptionName.ReuseAddress, true);
 
             udp.Connect(remoto);
 
@@ -218,13 +219,13 @@ public class SistemaRed : StartupScript
             return;
         }
 
-        if(string.IsNullOrEmpty(buffer))
+        if (string.IsNullOrEmpty(buffer))
             return;
 
         var data = JsonSerializer.Deserialize<Dictionary<int, string>>(buffer);
         var entrada = (DataRed)data.Keys.Single();
 
-        switch(entrada)
+        switch (entrada)
         {
             case DataRed.conectar:
                 var conexión = JsonSerializer.Deserialize<Conexión>(data.Values.Single());
@@ -357,11 +358,14 @@ public class SistemaRed : StartupScript
     public static void ForzarCierreConexión()
     {
         activo = false;
-
-        udp.Dispose();
-        udp.Close();
-        udp = null;
         remoto = null;
+
+        if (udp != null)
+        {
+            udp.Dispose();
+            udp.Close();
+            udp = null;
+        }
     }
 
     private static void ComenzarRuleta()
@@ -377,7 +381,7 @@ public class SistemaRed : StartupScript
         var elección = instancia.SceneSystem.SceneInstance.RootScene.Children[0].Entities.Where(o => o.Get<InterfazElecciónRemota>() != null).FirstOrDefault().Get<InterfazElecciónRemota>();
         elección.ComenzarPartida(ganaAnfitrión);
     }
-        
+
     public static void MarcarDispositivo(TipoJugador _tipoJugador)
     {
         tipoJugador = _tipoJugador;
@@ -458,7 +462,7 @@ public class SistemaRed : StartupScript
 
         try
         {
-            if(udp != null)
+            if (udp != null)
                 udp.Close();
 
             remoto = new IPEndPoint(IPAddress.Any, puerto);

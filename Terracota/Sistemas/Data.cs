@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class Conexión

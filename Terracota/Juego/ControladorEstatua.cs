@@ -5,6 +5,7 @@ using Stride.Engine;
 using Stride.Physics;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class ControladorEstatua : AsyncScript

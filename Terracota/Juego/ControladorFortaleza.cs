@@ -3,6 +3,7 @@ using Stride.Core.Mathematics;
 using Stride.Engine;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class ControladorFortaleza : StartupScript
@@ -15,7 +16,7 @@ public class ControladorFortaleza : StartupScript
     private bool inicializado;
     private Vector3 posiciónInicial;
 
-    public void Inicializar() 
+    public void Inicializar()
     {
         posiciónInicial = Entity.Transform.Position;
         Entity.Transform.Position = new Vector3(posiciónInicial.X, -100, posiciónInicial.Z);
@@ -29,7 +30,7 @@ public class ControladorFortaleza : StartupScript
 
     public void CargarFortaleza(Fortaleza fortaleza, bool anfitrión)
     {
-        if(!inicializado)
+        if (!inicializado)
         {
             inicializado = true;
             Entity.Transform.Position = posiciónInicial;
@@ -42,7 +43,7 @@ public class ControladorFortaleza : StartupScript
 
         foreach (var bloque in fortaleza.Bloques)
         {
-            switch(bloque.TipoBloque)
+            switch (bloque.TipoBloque)
             {
                 case TipoBloque.estatua:
                     estatuas[índiceEstatuas].Posicionar(bloque.Posición, bloque.Rotación);

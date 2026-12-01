@@ -102,7 +102,7 @@ public class ControladorCámara : SyncScript
         rotaciónInicialLuz = luzDireccional.Rotation;
 
         var rotación = 45f;
-        if(SistemaRed.ObtenerJugando())
+        if (SistemaRed.ObtenerJugando())
         {
             if (SistemaRed.ObtenerTipoJugador() == Constantes.TipoJugador.anfitrión)
                 rotación = 11.25f;
@@ -136,7 +136,7 @@ public class ControladorCámara : SyncScript
         tiempo = 0;
 
         // Llamado
-        if(enFin != null)
+        if (enFin != null)
         {
             enFin.Invoke();
             enFin = null;
@@ -179,7 +179,7 @@ public class ControladorCámara : SyncScript
     {
         tiempoDelta += (float)Game.UpdateTime.WarpElapsed.TotalSeconds;
 
-        if(retrocediendo)
+        if (retrocediendo)
             tiempo = tiempoDelta / duraciónLerp;
         else
             tiempo = SistemaAnimación.EvaluarRápido(tiempoDelta / duraciónLerp);

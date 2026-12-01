@@ -6,6 +6,7 @@ using Stride.Engine;
 using Stride.Physics;
 
 namespace Terracota;
+
 using static Utilidades;
 using static Constantes;
 
@@ -69,7 +70,7 @@ public class ElementoSonido : AsyncScript
                 fuerzaSonido = controladorBola.ObtenerMayorFuerzaLinearNormalizada() * multiplicador;
             }
 
-            if(fuerzaSonido > 0)
+            if (fuerzaSonido > 0)
                 SonarBloqueFísico(fuerzaSonido);
 
             await Script.NextFrame();

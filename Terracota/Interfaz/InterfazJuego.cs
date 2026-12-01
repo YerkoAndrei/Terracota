@@ -9,6 +9,7 @@ using Stride.Core.Mathematics;
 using Stride.Input;
 
 namespace Terracota;
+
 using static Utilidades;
 using static Constantes;
 
@@ -292,7 +293,7 @@ public class InterfazJuego : SyncScript
         txtCantidadTurnos.Text = turno.ToString();
         txtMultiplicador.Text = "x" + multiplicador.ToString("0.0");
 
-        if(multiplicador >= multiplicadorMáximo)
+        if (multiplicador >= multiplicadorMáximo)
             txtMultiplicador.TextColor = Color.Red;
     }
 
@@ -374,7 +375,7 @@ public class InterfazJuego : SyncScript
         {
             case TipoJugador.anfitrión:
                 txtGanador.Text = SistemaTraducción.ObtenerTraducción("anfitrión");
-                foreach(var img in imgsGanador)
+                foreach (var img in imgsGanador)
                 {
                     img.Source = ObtenerSprite(spriteAnfitrión);
                 }

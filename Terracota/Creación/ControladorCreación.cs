@@ -6,6 +6,7 @@ using Stride.Graphics;
 using Stride.Input;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class ControladorCreación : SyncScript
@@ -115,7 +116,7 @@ public class ControladorCreación : SyncScript
 
     public void ActualizarBloqueActual(TipoBloque tipoBloque, int id)
     {
-        switch(tipoBloque)
+        switch (tipoBloque)
         {
             case TipoBloque.estatua:
                 bloqueActual = estatuas[id];
@@ -186,7 +187,7 @@ public class ControladorCreación : SyncScript
     {
         // Agrega tipo + número
         var código = bloqueActual.tipoBloque.ToString() + bloqueActual.ObtenerNúmero();
-        bloqueActual.Colocar();;
+        bloqueActual.Colocar(); ;
         SistemaSonido.SonarBloque(bloqueActual.tipoBloque);
         if (!bloquesListos.Contains(código))
             bloquesListos.Add(código);

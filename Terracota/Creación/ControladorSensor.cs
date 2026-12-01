@@ -5,6 +5,7 @@ using Stride.Engine;
 using Stride.Physics;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class ControladorSensor : StartupScript
@@ -41,16 +42,16 @@ public class ControladorSensor : StartupScript
             return VerificarSuelo(bloqueActual, 3);
         if (sensores[1].Collisions.Count > 1 && sensores[2].Collisions.Count == 0)
             return VerificarSuelo(bloqueActual, 2);
-        if (sensores[0].Collisions.Count > 1 && sensores[1].Collisions.Count == 0) 
+        if (sensores[0].Collisions.Count > 1 && sensores[1].Collisions.Count == 0)
             return VerificarSuelo(bloqueActual, 1);
-        
+
         if (sensores[2].Collisions.Count > 0 && sensores[3].Collisions.Count > 0)
             return VerificarSuelo(bloqueActual, 3);
         if (sensores[1].Collisions.Count > 0 && sensores[2].Collisions.Count > 0)
             return VerificarSuelo(bloqueActual, 2);
-        if (sensores[0].Collisions.Count > 0 && sensores[1].Collisions.Count > 0) 
+        if (sensores[0].Collisions.Count > 0 && sensores[1].Collisions.Count > 0)
             return VerificarSuelo(bloqueActual, 1);
-        
+
         return 0;
     }
 

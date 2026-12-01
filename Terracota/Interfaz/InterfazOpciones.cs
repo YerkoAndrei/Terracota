@@ -9,6 +9,7 @@ using Stride.UI.Events;
 using System.Text.RegularExpressions;
 
 namespace Terracota;
+
 using static Utilidades;
 using static Constantes;
 
@@ -93,15 +94,15 @@ public class InterfazOpciones : StartupScript
         var sliderEfectos = página.FindVisualChildOfType<Slider>("SliderEfectos");
 
         // Carga
-        BloquearIdioma(         (Idiomas)Enum.Parse(typeof(Idiomas), SistemaMemoria.ObtenerConfiguración(Configuraciones.idioma)));
-        BloquearVelocidadRed(   int.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.velocidadRed)));
-        BloquearGráficos(       (Calidades)Enum.Parse(typeof(Calidades), SistemaMemoria.ObtenerConfiguración(Configuraciones.gráficos)));
-        BloquearSombras(        (Calidades)Enum.Parse(typeof(Calidades), SistemaMemoria.ObtenerConfiguración(Configuraciones.sombras)));
-        BloquearVSync(          bool.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.vSync)));
-        BloquearPantallaCompleta(bool.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.pantallaCompleta)));        
+        BloquearIdioma((Idiomas)Enum.Parse(typeof(Idiomas), SistemaMemoria.ObtenerConfiguración(Configuraciones.idioma)));
+        BloquearVelocidadRed(int.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.velocidadRed)));
+        BloquearGráficos((Calidades)Enum.Parse(typeof(Calidades), SistemaMemoria.ObtenerConfiguración(Configuraciones.gráficos)));
+        BloquearSombras((Calidades)Enum.Parse(typeof(Calidades), SistemaMemoria.ObtenerConfiguración(Configuraciones.sombras)));
+        BloquearVSync(bool.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.vSync)));
+        BloquearPantallaCompleta(bool.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.pantallaCompleta)));
 
         DesbloquearBotonesResolución();
-        switch(SistemaMemoria.ObtenerConfiguración(Configuraciones.resolución))
+        switch (SistemaMemoria.ObtenerConfiguración(Configuraciones.resolución))
         {
             case "960x540":
                 BloquearBotón(página.FindVisualChildOfType<Grid>("btnR0"), true);
@@ -126,9 +127,9 @@ public class InterfazOpciones : StartupScript
                 break;
         }
 
-        sliderGeneral.Value =   float.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.volumenGeneral), CultureInfo.InvariantCulture);
-        sliderMúsica.Value =    float.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.volumenMúsica), CultureInfo.InvariantCulture);
-        sliderEfectos.Value =   float.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.volumenEfectos), CultureInfo.InvariantCulture);
+        sliderGeneral.Value = float.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.volumenGeneral), CultureInfo.InvariantCulture);
+        sliderMúsica.Value = float.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.volumenMúsica), CultureInfo.InvariantCulture);
+        sliderEfectos.Value = float.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.volumenEfectos), CultureInfo.InvariantCulture);
 
         // Actualiza gráficos
         ActualizaGráficos((Calidades)Enum.Parse(typeof(Calidades), SistemaMemoria.ObtenerConfiguración(Configuraciones.gráficos)));
@@ -235,7 +236,7 @@ public class InterfazOpciones : StartupScript
         else
             txtPuerto.Text = SistemaMemoria.ObtenerConfiguración(Configuraciones.puertoRed);
     }
-    
+
     private void ConfigurarVolumenGeneral(object sender, RoutedEventArgs e)
     {
         if (animando)
@@ -316,7 +317,7 @@ public class InterfazOpciones : StartupScript
         if (animando)
             return;
 
-        if(mostrar)
+        if (mostrar)
         {
             if (resoluciones.Visibility == Visibility.Visible)
                 resoluciones.Visibility = Visibility.Hidden;

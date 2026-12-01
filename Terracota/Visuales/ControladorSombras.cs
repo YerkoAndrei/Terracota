@@ -3,6 +3,7 @@ using Stride.Engine;
 using Stride.Rendering.Lights;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class ControladorSombras : StartupScript

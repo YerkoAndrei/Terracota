@@ -77,7 +77,7 @@ public static class Constantes
         pantallaCompleta,
         resolución
     }
-    
+
     public enum Calidades
     {
         bajo,

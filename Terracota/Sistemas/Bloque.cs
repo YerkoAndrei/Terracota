@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class Bloque
@@ -10,7 +11,7 @@ public class Bloque
     public Vector3 Posición { get; set; }
     public Quaternion Rotación { get; set; }
 
-    public Bloque (TipoBloque tipoBloque, Vector3 posición, Quaternion rotación)
+    public Bloque(TipoBloque tipoBloque, Vector3 posición, Quaternion rotación)
     {
         TipoBloque = tipoBloque;
         Posición = posición;

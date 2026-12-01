@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using Stride.Engine;
 
 namespace Terracota;
+
 using static Utilidades;
 using static Constantes;
 
@@ -137,7 +138,7 @@ public class SistemaMemoria : StartupScript
 
         // Resolución original
         var resolución = "1280x720";
-        if(ancho > 0 && alto > 0)
+        if (ancho > 0 && alto > 0)
             resolución = ancho.ToString() + "x" + alto.ToString();
 
         // Valores predeterminados

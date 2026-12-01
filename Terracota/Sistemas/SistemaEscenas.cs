@@ -8,6 +8,7 @@ using Stride.UI.Controls;
 using Stride.UI.Panels;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class SistemaEscenas : SyncScript
@@ -44,7 +45,7 @@ public class SistemaEscenas : SyncScript
         // Pantalla completa
         Game.Window.AllowUserResizing = false;
         Game.Window.Title = SistemaTraducción.ObtenerTraducción("nombreJuego");
-        
+
         // Resolución
         var resolución = SistemaMemoria.ObtenerConfiguración(Configuraciones.resolución).Split('x');
         var pantallaCompleta = bool.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.pantallaCompleta));
@@ -189,12 +190,12 @@ public class SistemaEscenas : SyncScript
         SistemaTraducción.ActualizarTextosEscena();
 
         // Red
-        if(conectar)
+        if (conectar)
             SistemaRed.Conectar();
 
         abriendo = true;
     }
-    
+
     private void TerminarCarga()
     {
         tiempo = 0;

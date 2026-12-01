@@ -4,6 +4,7 @@ using Stride.Engine;
 using Stride.Physics;
 
 namespace Terracota;
+
 using static Utilidades;
 using static Constantes;
 
@@ -194,7 +195,7 @@ public class ControladorBola : AsyncScript
         cuerpo.Entity.Transform.Scale = new Vector3(matriz[8], matriz[9], matriz[10]);
 
         // Sonido
-        if(matriz[0] > 0)
+        if (matriz[0] > 0)
             SistemaSonido.SonarBola(fuerzaSonido);
     }
 

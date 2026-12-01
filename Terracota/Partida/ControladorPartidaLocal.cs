@@ -3,6 +3,7 @@ using Stride.Engine;
 using Stride.Input;
 
 namespace Terracota;
+
 using static Constantes;
 
 public class ControladorPartidaLocal : SyncScript, IPartida
@@ -75,7 +76,7 @@ public class ControladorPartidaLocal : SyncScript, IPartida
     {
         var fortaleza = SistemaMemoria.ObtenerFortaleza(nombre);
 
-        if(anfitrión)
+        if (anfitrión)
             fortalezaAnfitrión.CargarFortaleza(fortaleza, true);
         else
             fortalezaHuésped.CargarFortaleza(fortaleza, false);

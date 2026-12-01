@@ -8,6 +8,7 @@ using Stride.UI.Controls;
 using Stride.UI.Panels;
 
 namespace Terracota;
+
 using static Utilidades;
 using static Constantes;
 
@@ -120,7 +121,7 @@ public class InterfazElecciónLocal : StartupScript
 
             // Izquierda
             var nuevaRanuraAnfitrión = prefabRanura.InstantiateElement<Grid>("RanuraIzquierda");
-             ConfigurarRanuraElección(nuevaRanuraAnfitrión, i, fortalezaTemp.Nombre, () => EnClicAnfitrión(fortalezaTemp.Nombre));
+            ConfigurarRanuraElección(nuevaRanuraAnfitrión, i, fortalezaTemp.Nombre, () => EnClicAnfitrión(fortalezaTemp.Nombre));
             padreRanurasAnfitrión.Height += (nuevaRanuraAnfitrión.Height + 10);
             padreRanurasAnfitrión.Children.Add(nuevaRanuraAnfitrión);
 
@@ -161,11 +162,11 @@ public class InterfazElecciónLocal : StartupScript
         EnClicAnfitrión(ranuraAnfitrión);
 
         // Huésped
-        var ranuraHuésped = ObtenerRanuraAleatoria(); 
+        var ranuraHuésped = ObtenerRanuraAleatoria();
         EnClicHuésped(ranuraHuésped);
 
         // Ganador
-        ganaAnfitrión = RangoAleatorio(0,2) == 1;
+        ganaAnfitrión = RangoAleatorio(0, 2) == 1;
 
         controladorPartida.RotarXCámara(1.5f);
         await FinalizarRuleta();
@@ -206,7 +207,7 @@ public class InterfazElecciónLocal : StartupScript
         if (esperandoRuleta)
             return;
 
-        if(anfitriónSeleccionado)
+        if (anfitriónSeleccionado)
             BloquearBotón(btnComenzar, false);
 
         huéspedSeleccionado = true;
@@ -216,7 +217,7 @@ public class InterfazElecciónLocal : StartupScript
 
     private async void EnClicComenzar()
     {
-        if (esperandoRuleta ||!huéspedSeleccionado || !anfitriónSeleccionado)
+        if (esperandoRuleta || !huéspedSeleccionado || !anfitriónSeleccionado)
             return;
 
         ApagarRuleta();
@@ -315,7 +316,7 @@ public class InterfazElecciónLocal : StartupScript
 
     private void ApagarRuleta()
     {
-        for(int i=0; i < ruleta.Length; i++)
+        for (int i = 0; i < ruleta.Length; i++)
         {
             ruleta[i].Color = colorRuletaVacía;
         }

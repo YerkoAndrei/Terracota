@@ -6,6 +6,7 @@ using Stride.UI.Events;
 using Stride.UI.Panels;
 
 namespace Terracota;
+
 using static Utilidades;
 using static Constantes;
 
@@ -136,7 +137,7 @@ public class InterfazCreación : StartupScript
         BloquearBotón(btnVolver, true);
         if (gridFortalezas.Visibility == Visibility.Visible)
         {
-            SistemaAnimación.AnimarElemento(animFortalezas, 0.2f, false, Direcciones.arriba, TipoCurva.rápida, ()=>
+            SistemaAnimación.AnimarElemento(animFortalezas, 0.2f, false, Direcciones.arriba, TipoCurva.rápida, () =>
             {
                 gridFortalezas.Visibility = Visibility.Hidden;
                 controladorCreación.AbrirMenú(false);
@@ -219,7 +220,7 @@ public class InterfazCreación : StartupScript
         ConfigurarPopup(popup, pregunta0, pregunta1, () =>
         {
             // Sí
-            if(SistemaMemoria.EliminarFortaleza(nombre))
+            if (SistemaMemoria.EliminarFortaleza(nombre))
             {
                 CargarFortalezas();
                 popups.Children.Remove(popup);
