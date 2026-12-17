@@ -27,13 +27,17 @@ public class SistemaEscenas : SyncScript
     private static Escenas siguienteEscena;
     private static Scene escenaActual;
     private static bool ocultando;
+    private static bool ocultandoFinal;
     private static bool abriendo;
 
     // Lerp
     private float duraciónOcultar;
+    private float duraciónOcultarPausa;
     private float duraciónAbrir;
     private float tiempoDelta;
     private float tiempo;
+
+    private bool conectar;
 
     private Grid panelOscuro;
     private ImageElement imgCursor;
@@ -59,6 +63,7 @@ public class SistemaEscenas : SyncScript
         panelOscuro = página.FindVisualChildOfType<Grid>("PanelOscuro");
         panelOscuro.Opacity = 0;
         duraciónOcultar = 0.2f;
+        duraciónOcultarPausa = 0.1f;
         duraciónAbrir = 0.4f;
 
         escenaActual = Content.Load(escenaMenú);
@@ -83,9 +88,17 @@ public class SistemaEscenas : SyncScript
             tiempo = SistemaAnimación.EvaluarSuave(tiempoDelta / duraciónOcultar);
             panelOscuro.Opacity = MathUtil.Lerp(0f, 1f, tiempo);
 
-            // Fin
             if (tiempoDelta >= duraciónOcultar)
                 CargarEscena();
+        }
+
+        if (ocultandoFinal)
+        {
+            tiempoDelta += (float)Game.UpdateTime.WarpElapsed.TotalSeconds;
+            tiempo = SistemaAnimación.EvaluarRápido(tiempoDelta / duraciónOcultarPausa);
+
+            if (tiempoDelta >= duraciónOcultarPausa)
+                CargarEscenaFinal();
         }
 
         if (abriendo)
@@ -135,7 +148,7 @@ public class SistemaEscenas : SyncScript
 
     public static void CambiarEscena(Escenas escena)
     {
-        if (ocultando || abriendo)
+        if (ocultando || ocultandoFinal || abriendo)
             return;
 
         instancia.tiempo = 0;
@@ -145,22 +158,20 @@ public class SistemaEscenas : SyncScript
 
         siguienteEscena = escena;
         ocultando = true;
+        ocultandoFinal = false;
         abriendo = false;
     }
 
-    private async void CargarEscena()
+    private void CargarEscena()
     {
-        var conectar = false;
-        ocultando = false;
-
         tiempo = 0;
         tiempoDelta = 0;
+        ocultando = false;
         instancia.panelOscuro.Opacity = 1;
-        await Task.Delay(10);
 
         // Descarga
-        Content.Unload(escenaActual);
         Entity.Scene.Children.Remove(escenaActual);
+        Content.Unload(escenaActual);
 
         switch (siguienteEscena)
         {
@@ -181,10 +192,14 @@ public class SistemaEscenas : SyncScript
 
         // Carga
         Entity.Scene.Children.Add(escenaActual);
-        await Task.Delay(10);
+        ocultandoFinal = true;
+    }
 
-        // Retraso predeterminado
-        await Task.Delay(200);
+    private void CargarEscenaFinal()
+    {
+        tiempo = 0;
+        tiempoDelta = 0;
+        ocultandoFinal = false;
 
         // Traduciones
         SistemaTraducción.ActualizarTextosEscena();
