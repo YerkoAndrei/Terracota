@@ -1,7 +1,5 @@
-﻿using System;
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using Stride.Core.Mathematics;
 using Stride.Engine;
 using Stride.UI;
@@ -314,7 +312,7 @@ public class InterfazMenú : StartupScript
         try
         {
             // Abre navegador
-            Process.Start(new ProcessStartInfo { FileName = "https://yerkoandrei.itch.io", UseShellExecute = true });
+            Process.Start(new ProcessStartInfo { FileName = "https://yerkoandrei.itch.io/terracota", UseShellExecute = true });
         }
         catch { }
     }
