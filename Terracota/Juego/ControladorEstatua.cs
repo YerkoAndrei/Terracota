@@ -1,29 +1,25 @@
-﻿using System.Linq;
-using System.Threading.Tasks;
-using Stride.Core.Mathematics;
-using Stride.Engine;
-using Stride.Physics;
+﻿using Stride.Engine;
+using Stride.BepuPhysics;
+using Stride.BepuPhysics.Definitions.Colliders;
+using Stride.BepuPhysics.Definitions.Contacts;
 
 namespace Terracota;
 
 using static Constantes;
 
-public class ControladorEstatua : AsyncScript
+public class ControladorEstatua : StartupScript, IContactHandler
 {
+    public bool NoContactResponse => true;
+
     public TipoJugador jugador;
-    public RigidbodyComponent cuerpo;
-    public RigidbodyComponent cabeza;
-    public RigidbodyComponent lanza;
+    public BodyComponent cuerpo;
+    public BodyComponent cabeza;
+    public BodyComponent lanza;
 
     private IPartida iPartida;
     private bool activo;
 
-    public void Iniciar()
-    {
-        activo = true;
-    }
-
-    public override async Task Execute()
+    public override void Start()
     {
         // Encuentra interface
         var controlador = Entity.Scene.Entities.FirstOrDefault(e => e.Name == "ControladorPartida");
@@ -35,27 +31,31 @@ public class ControladorEstatua : AsyncScript
                 break;
             }
         }
+    }
 
-        while (Game.IsRunning)
-        {
-            if (activo)
-            {
-                // Cabeza toca el suelo
-                await cabeza.NewCollision();
-                DesactivarEstatua();
-            }
-            await Script.NextFrame();
-        }
+    public void Iniciar()
+    {
+        activo = true;
+    }
+
+    void IContactHandler.OnStartedTouching<TManifold>(Contacts<TManifold> contactos)
+    {
+        if (!activo)
+            return;
+
+        DesactivarEstatua();
     }
 
     private void DesactivarEstatua()
     {
-        cuerpo.Restitution = 0;
-        lanza.Restitution = 0;
-        cuerpo.Mass = 1000;
+        cuerpo.SpringFrequency = 0;
+        lanza.SpringFrequency = 0;
+
+        // Cambia masa de colliders
+        if (cuerpo.Collider is CompoundCollider compuesto)
+            compuesto.Colliders[0].Mass = 0;
 
         activo = false;
-
         iPartida.DesactivarEstatua(jugador);
     }
 }

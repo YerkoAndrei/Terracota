@@ -1,24 +1,27 @@
-﻿using System.Linq;
-using System.Threading.Tasks;
-using Stride.Core.Mathematics;
+﻿using Stride.Engine;
 using Stride.Audio;
-using Stride.Engine;
-using Stride.Physics;
+using Stride.Core.Mathematics;
+using Stride.BepuPhysics;
+using Stride.BepuPhysics.Definitions.Contacts;
 
 namespace Terracota;
 
 using static Utilidades;
 using static Constantes;
 
-public class ElementoSonido : AsyncScript
+public class ElementoSonido : StartupScript, IContactHandler
 {
-    private RigidbodyComponent cuerpo;
+    public bool NoContactResponse => true;
+
+    private BodyComponent cuerpo;
     private SoundInstance instanciaSonido;
     private IPartida iPartida;
 
     private float fuerzaSonido;
+    private float sensiblidadLinear;
+    private float sensiblidadAngular;
 
-    public override async Task Execute()
+    public override void Start()
     {
         var controlador = Entity.Scene.Entities.FirstOrDefault(e => e.Name == "ControladorPartida");
         foreach (var componente in controlador.Components)
@@ -36,45 +39,41 @@ public class ElementoSonido : AsyncScript
         instanciaSonido = SistemaSonido.CrearInstancia(elemento.tipoBloque);
 
         // Sensibilidades para que suene
-        var sensiblidadLinear = 0.025;
-        var sensiblidadAngular = 0.02f;
+        sensiblidadLinear = 0.025f;
+        sensiblidadAngular = 0.02f;
+        fuerzaSonido = 0;
+    }
 
-        while (Game.IsRunning)
+    void IContactHandler.OnStartedTouching<TManifold>(Contacts<TManifold> contactos)
+    {
+        // Obtiene controlador bola
+        var controladorBola = contactos.EventSource.Entity.Get<ControladorBola>();
+        if (controladorBola == null)
+            controladorBola = contactos.Other.Entity.Get<ControladorBola>();
+
+        // Solo suena con cierta fuerza
+        if (ObtenerMayorFuerzaLinear() >= sensiblidadLinear && controladorBola == null)
         {
-            var colisión = await cuerpo.NewCollision();
-            fuerzaSonido = 0;
-
-            // Obtiene controlador bola
-            var controladorBola = colisión.ColliderA.Entity.Get<ControladorBola>();
-            if (controladorBola == null)
-                controladorBola = colisión.ColliderB.Entity.Get<ControladorBola>();
-
-            // Solo suena con cierta fuerza
-            if (ObtenerMayorFuerzaLinear() >= sensiblidadLinear && controladorBola == null)
-            {
-                // Volumen base velocidad linear
-                fuerzaSonido = ObtenerMayorFuerzaLinearNormalizada();
-            }
-            else if (ObtenerMayorFuerzaLinear() < sensiblidadLinear && ObtenerMayorFuerzaAngular() >= sensiblidadAngular && controladorBola == null)
-            {
-                // Volumen base velocidad angular
-                fuerzaSonido = ObtenerMayorFuerzaAngularNormalizada();
-            }
-            else if (controladorBola != null)
-            {
-                // Volumen base velocidad bola
-                var multiplicador = 1f;
-                if (controladorBola.tipoProyectil == TipoProyectil.metralla)
-                    multiplicador = 0.4f;
-
-                fuerzaSonido = controladorBola.ObtenerMayorFuerzaLinearNormalizada() * multiplicador;
-            }
-
-            if (fuerzaSonido > 0)
-                SonarBloqueFísico(fuerzaSonido);
-
-            await Script.NextFrame();
+            // Volumen base velocidad linear
+            fuerzaSonido = ObtenerMayorFuerzaLinearNormalizada();
         }
+        else if (ObtenerMayorFuerzaLinear() < sensiblidadLinear && ObtenerMayorFuerzaAngular() >= sensiblidadAngular && controladorBola == null)
+        {
+            // Volumen base velocidad angular
+            fuerzaSonido = ObtenerMayorFuerzaAngularNormalizada();
+        }
+        else if (controladorBola != null)
+        {
+            // Volumen base velocidad bola
+            var multiplicador = 1f;
+            if (controladorBola.tipoProyectil == TipoProyectil.metralla)
+                multiplicador = 0.4f;
+
+            fuerzaSonido = controladorBola.ObtenerMayorFuerzaLinearNormalizada() * multiplicador;
+        }
+
+        if (fuerzaSonido > 0)
+            SonarBloqueFísico(fuerzaSonido);
     }
 
     public void SonarBloqueFísico(float fuerza)

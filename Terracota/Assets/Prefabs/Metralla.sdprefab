@@ -52,28 +52,27 @@ Hierarchy:
                         Id: 20c23cbd-4015-4d33-912e-b3ffc5ca644f
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    7e94a9b7fe903a0c200eea4e3d0608ac: !RigidbodyComponent
-                        Id: 17cb6a90-82a8-4d1a-9530-1a5439cf1656
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            6afd0e436ab581cd19d3998d17cd3488: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    7e94a9b7fe903a0c200eea4e3d0608ac: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 3d296f32-35b2-4f8b-ae09-e092b1a84059
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 14301384-26a9-4008-b970-26f7c1058e48
                 Name: Bola 20
@@ -94,28 +93,27 @@ Hierarchy:
                         Id: b0a07ca4-a58b-4c01-8549-e399fbcd3a21
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    04b0c235630663c97f266c474c2b3b0f: !RigidbodyComponent
-                        Id: 0d8ba637-10e5-46ef-bf75-447e9a73999c
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            1b89d0fd53d3204372d8b0660920d230: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    04b0c235630663c97f266c474c2b3b0f: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 2c6dc194-36fc-4e6d-a90f-67b64c83f530
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 14556bb6-b4a3-4922-b41f-1376e78a50b6
                 Name: Bola 1
@@ -136,28 +134,27 @@ Hierarchy:
                         Id: cb3846b2-effd-4ddf-a9f1-573fb0fcbe66
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    e4a5c22b98a6cb0ca96e6f8214ee3a73: !RigidbodyComponent
-                        Id: e627827d-cef0-4ab2-8815-86e2784d288f
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            2377c83f19e96e00ca9d168645740cd7: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    e4a5c22b98a6cb0ca96e6f8214ee3a73: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 97d664ae-6d08-4280-a7b1-2252a2afd58c
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 1e4b5581-b491-43b9-8985-c1f599141089
                 Name: Bola 11
@@ -178,28 +175,27 @@ Hierarchy:
                         Id: cf3237fe-1bbb-4b6a-ab60-e9a1dbb685ce
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    4f8e85a7b06d88d5fdf38ad6cfc84107: !RigidbodyComponent
-                        Id: a44501eb-2f55-4ec1-aa23-a05b55f28564
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            9fcc4caa8cef5e90b0e7cbda94c6b076: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    4f8e85a7b06d88d5fdf38ad6cfc84107: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 297076f2-ee66-4f20-9ca1-1742742f58a5
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 27aabf80-265b-4cc6-a3cf-38423a79309a
                 Name: Bola 24
@@ -220,28 +216,27 @@ Hierarchy:
                         Id: d7303e20-3b06-48a9-8e8f-fd7147b9bf87
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    1aadcb6e0ea80409eb47f476ee00887b: !RigidbodyComponent
-                        Id: 0faac83a-56d7-4658-b711-54f371c824da
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            c2fd4bb93ef7c5f3485681132a75c862: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    1aadcb6e0ea80409eb47f476ee00887b: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 6d141238-c4bb-4c9d-8006-f49d14d45117
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 30349ddb-ea66-43ec-a0fa-12f5fc7048d7
                 Name: Bola 14
@@ -262,28 +257,27 @@ Hierarchy:
                         Id: be63b264-9afa-4cdc-a0e2-590d06435d2e
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    dc983ac982905dee8da5c6523210273b: !RigidbodyComponent
-                        Id: 68cad65b-db79-408b-9771-89d76a782f36
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8a47e96799f66356c93f3246a124aafa: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    dc983ac982905dee8da5c6523210273b: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 5322de42-8f88-4ba3-859d-facc4dc7c9a6
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 4732ba64-d2db-4d32-8f86-d419504627d0
                 Name: Bola 15
@@ -304,28 +298,27 @@ Hierarchy:
                         Id: 56a4e87d-822e-4741-922b-4089ddc4a346
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    0f043d6ccbedae29810be6264bff5235: !RigidbodyComponent
-                        Id: 109cb7b6-d087-457c-a6df-97c20371c024
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            07fcb43f0e6b512d6927ee528d864299: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    0f043d6ccbedae29810be6264bff5235: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 3bf99b1e-1c41-45f7-99bc-5d39bde26d62
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 559330a7-748b-48e6-ae4c-37553a5025b1
                 Name: Bola 26
@@ -346,28 +339,27 @@ Hierarchy:
                         Id: 1da9aa1d-5a27-424b-9598-cb3f79b0ebf7
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    700d06d4f156f454cf23b40c053fa9f5: !RigidbodyComponent
-                        Id: a50eaff3-8c04-47d6-a517-fb4dce5c3032
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            b55d4c3eb93f1a643325d994c18ffc9b: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    700d06d4f156f454cf23b40c053fa9f5: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: e00303ba-ed9b-417e-a833-dec8c7481c0c
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 6daa43fa-c11e-4954-aa0d-ccda5f883119
                 Name: Bola 2
@@ -388,28 +380,27 @@ Hierarchy:
                         Id: cbab1ea1-e615-4034-84c3-5c4b32e5a00c
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    7ba6f1ca8713790a9b8162f9da5e3cbd: !RigidbodyComponent
-                        Id: d07d36a6-0aa5-456f-bbf9-1e0400f02f50
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            1ed59ab01cb35a18b5c5bcd2dc96b044: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    7ba6f1ca8713790a9b8162f9da5e3cbd: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: ddb5c900-1cb8-4131-8882-0f7b4e3d3dc7
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 7084e51c-9f28-44ca-9192-f113c0d1a1b6
                 Name: Bola 9
@@ -430,28 +421,27 @@ Hierarchy:
                         Id: 2b5e5b3d-4bf1-4a65-82d6-e823714ee76c
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    4e3693cbe13a59c3693af4e320e4c334: !RigidbodyComponent
-                        Id: cfae995f-9240-466b-84ca-b50f09215d30
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            1a748e3ac1a822566b360951f0c21b61: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    4e3693cbe13a59c3693af4e320e4c334: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 700f06df-23a2-456e-9b02-9c7854a9963b
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 74048fc2-9c45-47fe-b6e9-04c88c8c04eb
                 Name: Bola 17
@@ -472,28 +462,27 @@ Hierarchy:
                         Id: 0485568a-fa3a-47ed-a7b3-1b8870cbc009
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    83472d07fabf764d3605f77193b76fd8: !RigidbodyComponent
-                        Id: 1ff9c582-a3a9-46be-8c49-74406a906794
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            14f3da4d56819fd57bbd599bb5aaf79a: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    83472d07fabf764d3605f77193b76fd8: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 27a390b5-1ea7-42d9-aba1-806c4e67eae4
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 76e1192f-a9d0-4fc1-9bc7-a911456d7eb7
                 Name: Bola 16
@@ -514,28 +503,27 @@ Hierarchy:
                         Id: 6b936082-dcc1-49bf-b91f-78c2ece6fee2
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    116efe57a035d60db4313ad54a3f8a2d: !RigidbodyComponent
-                        Id: 184a5b33-9e5c-41df-b971-c870f5fe1c4a
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            5da18a26a56c55e2b189f2a21111c7b9: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    116efe57a035d60db4313ad54a3f8a2d: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: c4a3c93c-1042-41db-ba34-66b6aeb3d2b8
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 78c05d55-bcb1-4eba-8352-1de1347fde44
                 Name: Bola 23
@@ -556,28 +544,27 @@ Hierarchy:
                         Id: 1f909b38-0dab-41d4-b57f-5d76131b5734
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    02eccabbab1fa83fd4a30e7a13ca2334: !RigidbodyComponent
-                        Id: e4ab86c0-12ed-4a0b-8416-0bc894e96332
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            62a8bdaabd2582b5e5fcdb4123fe84a4: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    02eccabbab1fa83fd4a30e7a13ca2334: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: e2abde47-3ba2-4ea0-931f-05662842050e
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 7beb5c6e-3b56-48a3-bb84-e3f0ae7d25a8
                 Name: Bola 10
@@ -598,28 +585,27 @@ Hierarchy:
                         Id: a10202a8-e6c0-4356-acf7-fefbc5a99163
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    30e3ae85ef0e2a0566f2ea75d35c0afb: !RigidbodyComponent
-                        Id: 6b67a1c0-4644-48e4-b549-5c4dd6191d2c
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            07370cde40c300624b2240d1945a0d38: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    30e3ae85ef0e2a0566f2ea75d35c0afb: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 6b375edb-8547-4602-a207-6c485972f1c0
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 810288bd-4dfa-4f0c-a75c-f0eb0720ade7
                 Name: Bola 4
@@ -640,28 +626,27 @@ Hierarchy:
                         Id: ab26c1df-1d10-4a78-8c33-10eb875d1f28
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    a1637319c29a8d884daa2b2822856748: !RigidbodyComponent
-                        Id: ab158170-d5ae-478b-8002-07c59e2976be
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            b72ee723dc545feb04a85ec5cf1117f3: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    a1637319c29a8d884daa2b2822856748: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: d29232c7-4ad3-4567-8174-7a63595fe2ff
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 8428f241-86a1-4293-9916-b68380f0b4f7
                 Name: Bola 12
@@ -682,28 +667,27 @@ Hierarchy:
                         Id: 7c687a41-1739-4b3c-b6b9-80943b866d03
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    b58a68dcf585b0b8b7fd9a7d941c3e93: !RigidbodyComponent
-                        Id: 09a75601-2aff-420c-99ef-e7d13ebc7e72
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            406a850509e7f0c245ab57b400b130a4: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    b58a68dcf585b0b8b7fd9a7d941c3e93: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: f23b2b0d-dd66-46b3-b3d5-8b724728a6b0
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 88aa0e63-7949-4475-a5ab-7074456ed6b4
                 Name: Bola 0
@@ -724,28 +708,27 @@ Hierarchy:
                         Id: 59a814b0-8ea7-4772-b36c-f4b46ea7bda4
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    114b90db974cabdf571a34bde6aba6b8: !RigidbodyComponent
-                        Id: e8ec9889-b697-4775-8332-27b0554799c9
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            88fc81dbeb4e77279fd45c895c8babd5: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    fcbe93560ea8c112d3e981f64be4d103: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: bad9a543-3f0c-40df-9ee7-1c4059ba4ded
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: 9a38fb44-eb64-4ed9-9800-db4b0586675a
                 Name: Bola 3
@@ -766,28 +749,27 @@ Hierarchy:
                         Id: d556d7e5-ffdb-453a-af5c-fd303c58b897
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    d5c98a43ed644c0147459ecc64ee8fc3: !RigidbodyComponent
-                        Id: 59273acb-1cc1-440f-b7ae-7ec55c21f922
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            179bfef96c019dd55919d6ab733f04fb: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    d5c98a43ed644c0147459ecc64ee8fc3: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 4efa6e59-4ab5-4372-8e5f-20094f0a066e
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: b5adb895-5cee-4ea0-84f1-b40393f0aaca
                 Name: Bola 22
@@ -808,28 +790,27 @@ Hierarchy:
                         Id: 6f9427e2-c249-49d1-9a62-56e3cc1a7bff
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    b8881723367197eb845b2243f7c619a1: !RigidbodyComponent
-                        Id: 5d714b06-f24e-479f-839d-8b62e4335f9b
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            d0975cb3a7578f5072d0e7c327fe154c: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    b8881723367197eb845b2243f7c619a1: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 42443f57-a83e-41c2-ab40-113917e883a1
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: b791ce70-9816-4c64-a395-6490185b4011
                 Name: Bola 8
@@ -850,28 +831,27 @@ Hierarchy:
                         Id: 9e2e8873-5555-4641-a44e-8fa017a82251
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    d5251afc6f5b651a1a94b4bd2e088c66: !RigidbodyComponent
-                        Id: 3cc916f8-fdbf-42dd-9cd1-7174592600e5
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            9fac12e4a535b183d798c8aeb4fbd604: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    d5251afc6f5b651a1a94b4bd2e088c66: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 62e37937-5849-4817-a59c-3593e65a9dc9
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: ba6104f0-90d6-462d-8354-93d0776920a3
                 Name: Bola 21
@@ -892,28 +872,27 @@ Hierarchy:
                         Id: 1fa7ab58-3691-469e-89f6-863d60e91469
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    cd635cd3147ab9327951c49133bfab34: !RigidbodyComponent
-                        Id: 394f400d-6ee1-4d3d-9977-1858a65b9122
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            ab6f54433a82ec5c58f1efd99edbdfba: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    cd635cd3147ab9327951c49133bfab34: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 51691086-43a4-4c15-8c36-80990d0adcb5
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: bf9296c3-0419-4584-922d-032356ee71fc
                 Name: Bola 7
@@ -934,28 +913,27 @@ Hierarchy:
                         Id: 7ca21fa0-48ff-4a9b-86fb-09e8c3a59fc7
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    a6d22df1d2178fc6a6b410d3b44f6854: !RigidbodyComponent
-                        Id: cb816acc-52a6-4b4d-b7c7-2b6ecae83ae0
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            eb41dee8b6544923550d08e9878eef3d: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    a6d22df1d2178fc6a6b410d3b44f6854: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 4133b529-7fe6-447c-8f43-5950596add58
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: c9d234d0-9e69-4abe-9ba4-bce1d7e04d06
                 Name: Bola 25
@@ -976,28 +954,27 @@ Hierarchy:
                         Id: 47ec9dbb-0783-4950-bb7c-8921cf30a66e
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    3f7970af7788dc6e6a5dbf67de75e3a3: !RigidbodyComponent
-                        Id: a49de7fe-23e0-466c-95ef-8f1912681eb7
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            ad2bb2e506e61b47d0bad41ad6819697: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    3f7970af7788dc6e6a5dbf67de75e3a3: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 23b140b1-f42c-47a3-a389-7c967f58c07e
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: ca9d3f76-ae8f-4729-bb6a-c1a0ece69453
                 Name: Bola 19
@@ -1018,28 +995,27 @@ Hierarchy:
                         Id: 2d7256d7-1c4a-4968-8f5a-c243ff644f4d
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    995c7e5d0707e2b02f3ff06d64e08509: !RigidbodyComponent
-                        Id: 40171ea7-8795-4772-a24e-6a33c46f9e3f
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            f08d04bb80f1a5f226d1796a365deefb: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    995c7e5d0707e2b02f3ff06d64e08509: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: a9c81240-4dbd-4489-b829-d8e911907df2
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: cd443751-e04f-45a0-a5c9-7ba898c9674e
                 Name: Bola 13
@@ -1060,28 +1036,27 @@ Hierarchy:
                         Id: f287d101-5e6f-4138-ad74-656d048eaca1
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    6e5385600a2427c4a5ee919c28307474: !RigidbodyComponent
-                        Id: dbc9e5ad-ed83-43d4-91ba-a6acfbdcd53e
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            3f7bc706fcba336adebf0c4d30880bda: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    6e5385600a2427c4a5ee919c28307474: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: f367d5d9-20bc-49b7-b599-d33946fdef64
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: ed16f15f-057f-437d-ace3-8dcfd0a38840
                 Name: Bola 5
@@ -1102,28 +1077,27 @@ Hierarchy:
                         Id: 4fd26828-54a6-4df5-8acd-9d890f248c69
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    5c945a4b622ce02792f7526f38056797: !RigidbodyComponent
-                        Id: 60929bd2-27e2-4189-80c7-de67233a0a87
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            c083dbfa606773dc799a09a39b454781: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    5c945a4b622ce02792f7526f38056797: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 1bfee6b9-6143-4a8d-ab20-1726f7aafaba
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
         -   Entity:
                 Id: f316b750-1721-44b8-9f7a-c3ab662e9db1
                 Name: Bola 6
@@ -1144,25 +1118,24 @@ Hierarchy:
                         Id: e58de806-cbb4-4b21-89ea-93ec4df7e605
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    53750bb8e11858310b58e10351d57ad9: !RigidbodyComponent
-                        Id: b4827464-fe9d-4c6c-b50d-8016fce32fbc
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.9
-                        Friction: 1.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 10.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            27b6c850302040f216172514ecbf67b2: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    53750bb8e11858310b58e10351d57ad9: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 6aa1f35e-d04a-439f-8de3-12618c8eed10
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                b85e16022ed2cad6eed1d76c4e2fb6df: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 10.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.052
+                        SpringFrequency: 40.0
+                        SpringDampingRatio: 4.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32

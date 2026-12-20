@@ -1,6 +1,6 @@
-﻿using Stride.Core.Mathematics;
-using Stride.Engine;
-using Stride.Physics;
+﻿using Stride.Engine;
+using Stride.Core.Mathematics;
+using Stride.BepuPhysics;
 
 namespace Terracota;
 
@@ -9,7 +9,7 @@ using static Constantes;
 public class ElementoBloque : StartupScript
 {
     public TipoBloque tipoBloque;
-    public RigidbodyComponent cuerpo;
+    public BodyComponent cuerpo;
 
     // Posición hijo
     private Vector3 posiciónCuerpo;
@@ -21,8 +21,8 @@ public class ElementoBloque : StartupScript
     {
         elementoSonido = Entity.Get<ElementoSonido>();
         posiciónCuerpo = cuerpo.Entity.Transform.Position;
-        cuerpo.IsKinematic = true;
-        cuerpo.Enabled = false;
+        cuerpo.Kinematic = true;
+        cuerpo.Awake = false;
     }
 
     public void CrearCódigo(string _código)
@@ -38,9 +38,8 @@ public class ElementoBloque : StartupScript
     public void Activar()
     {
         cuerpo.Entity.Transform.Position = posiciónCuerpo;
-        cuerpo.Enabled = true;
-        cuerpo.IsKinematic = false;
-        cuerpo.UpdatePhysicsTransformation();
+        cuerpo.Awake = true;
+        cuerpo.Kinematic = false;
     }
 
     public void Posicionar(Vector3 posición, Quaternion rotación)

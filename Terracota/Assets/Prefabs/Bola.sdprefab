@@ -26,25 +26,24 @@ Hierarchy:
                         Id: 7dca5f2b-5b50-4883-9432-f1b5f846ebe0
                         Model: 763433a9-cb3b-4780-b9bb-3c386030d3b7:Modelos/Esfera/Esfera
                         Materials: {}
-                    c1f56cbccac418b87b6546e758c8f1d1: !RigidbodyComponent
-                        Id: aa1fe151-34bf-458c-adc7-d20c92b54e99
-                        Enabled: false
-                        CanSleep: false
-                        Restitution: 0.8
-                        Friction: 0.8
-                        RollingFriction: 0.2
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: false
-                        Mass: 100.0
-                        LinearDamping: 0.4
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            fc245c18783243b7a95c6bfe6de62802: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 1.0
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    09b94aa6b1ebcd53080dade44c452697: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 2a6c7ec2-e396-4666-9e49-6cf414168bcf
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                ec123ab73fba561aaa646d8967746d02: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 100.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.32
+                        SpringFrequency: 30.0
+                        SpringDampingRatio: 3.0
+                        FrictionCoefficient: 0.8
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32

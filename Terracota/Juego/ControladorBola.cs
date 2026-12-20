@@ -1,21 +1,24 @@
-﻿using System.Threading.Tasks;
+﻿using Stride.Engine;
 using Stride.Core.Mathematics;
-using Stride.Engine;
-using Stride.Physics;
+using Stride.BepuPhysics;
+using Stride.BepuPhysics.Definitions.Colliders;
+using Stride.BepuPhysics.Definitions.Contacts;
 
 namespace Terracota;
 
 using static Utilidades;
 using static Constantes;
 
-public class ControladorBola : AsyncScript
+public class ControladorBola : StartupScript, IContactHandler
 {
+    public bool NoContactResponse => true;
+
     public TipoProyectil tipoProyectil;
     public TipoJugador tipoJugador;
     public int maxColisiones;
     public Prefab prefabPartículas;
 
-    private RigidbodyComponent cuerpo;
+    private BodyComponent cuerpo;
     private Vector3 posiciónInicial;
     private Vector3 escalaInicial;
     private float masaInicial;
@@ -26,45 +29,42 @@ public class ControladorBola : AsyncScript
 
     private float fuerzaSonido;
 
-    public override async Task Execute()
+    public override void Start()
     {
-        cuerpo = Entity.Get<RigidbodyComponent>();
+        cuerpo = Entity.Get<BodyComponent>();
         duraciónGuardado = 0.5f;
 
         // Valores iniciales
         posiciónInicial = Entity.Transform.Position;
         escalaInicial = Entity.Transform.Scale;
-        masaInicial = cuerpo.Mass;
+        if (cuerpo.Collider is CompoundCollider compuesto)
+            masaInicial = compuesto.Colliders[0].Mass;
 
         _ = Ocultar();
+    }
 
-        while (Game.IsRunning)
+    void IContactHandler.OnStartedTouching<TManifold>(Contacts<TManifold> contactos)
+    {
+        if (!activo)
+            return;
+
+        // Metralla con metralla no cuenta como colisión
+        if (contactos.Other.CollisionLayer == CollisionLayer.Layer0)
+            return;
+
+        colisiones++;
+        MostrarEfectos();
+
+        // Solo suena cuando colisiona con estáticos
+        if (contactos.EventSource.Entity.Get<ElementoSonido>() == null && contactos.Other.Entity.Get<ElementoSonido>() == null)
         {
-            if (activo)
-            {
-                var colisión = await cuerpo.NewCollision();
-
-                // Metralla con metralla no cuenta como colisión
-                if ((colisión.ColliderA == cuerpo && colisión.ColliderB.Entity.Get<ControladorBola>() == null) ||
-                   (colisión.ColliderB == cuerpo && colisión.ColliderA.Entity.Get<ControladorBola>() == null))
-                {
-                    colisiones++;
-                    MostrarEfectos();
-
-                    // Solo suena cuando colisiona con estáticos
-                    if (colisión.ColliderA.Entity.Get<ElementoSonido>() == null && colisión.ColliderB.Entity.Get<ElementoSonido>() == null)
-                    {
-                        fuerzaSonido = ObtenerMayorFuerzaLinearNormalizada();
-                        SistemaSonido.SonarBola(fuerzaSonido);
-                    }
-                }
-
-                // Evita colisiones innesesarias
-                if (colisiones >= maxColisiones)
-                    await Guardar();
-            }
-            await Script.NextFrame();
+            fuerzaSonido = ObtenerMayorFuerzaLinearNormalizada();
+            SistemaSonido.SonarBola(fuerzaSonido);
         }
+
+        // Evita colisiones innecesarias
+        if (colisiones >= maxColisiones)
+            _ = Guardar();
     }
 
     public async void Disparar(Vector3 posición, Vector3 rotación, float aleatorio, Vector3 fuerza)
@@ -81,12 +81,13 @@ public class ControladorBola : AsyncScript
         Entity.Transform.RotationEulerXYZ = rotación;
         Entity.Transform.Scale = escalaInicial;
 
-        cuerpo.Enabled = true;
-        cuerpo.IsKinematic = false;
-        cuerpo.UpdatePhysicsTransformation();
+        cuerpo.Awake = true;
+        cuerpo.Kinematic = false;
 
-        cuerpo.Mass = masaInicial + aleatorio;
-        cuerpo.ApplyForce(fuerza);
+        if (cuerpo.Collider is CompoundCollider compuesto)
+            compuesto.Colliders[0].Mass = masaInicial + aleatorio;
+
+        cuerpo.ApplyLinearImpulse(fuerza);
 
         // Tiempo de vida
         _ = ContarVida();
@@ -161,9 +162,9 @@ public class ControladorBola : AsyncScript
     {
         activo = false;
 
-        cuerpo.IsKinematic = true;
+        cuerpo.Kinematic = true;
         cuerpo.LinearVelocity = Vector3.Zero;
-        cuerpo.Enabled = false;
+        cuerpo.Awake = false;
 
         Entity.Transform.Scale = Vector3.Zero;
         Entity.Transform.Position = posiciónInicial - Vector3.UnitY;

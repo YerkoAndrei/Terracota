@@ -12,33 +12,31 @@ Hierarchy:
                 Components:
                     aae717941d47dadafb07fc74e51b757a: !TransformComponent
                         Id: 58f6df90-0319-40fd-a122-062414de94c0
-                        Position: {X: 0.0, Y: 1.9, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 1.0, Z: 0.0, W: -4.371139E-08}
-                        Scale: {X: 1.0, Y: 0.2, Z: 1.0}
+                        Position: {X: 0.0, Y: 1.8, Z: 0.0}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
-                    a8fd353544cf04508ed211ef4755f0c3: !RigidbodyComponent
-                        Id: 45cd0fc1-4cb1-4f08-a451-fd2bdf10c60b
-                        CollisionGroup: KinematicFilter
-                        CanCollideWith: SensorTrigger
-                        CanSleep: false
-                        Restitution: 0.0
-                        Friction: 0.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: true
-                        IsKinematic: true
-                        Mass: 0.0
-                        LinearDamping: 0.0
-                        AngularDamping: 0.0
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            3d442588dee3810f5ecc37272eff1133: !CylinderColliderShapeDesc
-                                Radius: 0.525
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
-                                LocalRotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                    6bd43f7b9e2cb617e245b3c7d029fa32: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 18b9cd12-cef4-44cd-b104-4c3456eef392
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                a7c496f4e2408d67bf14cbbb18d1b2bb: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.4
+                        SpringFrequency: 0.0
+                        SpringDampingRatio: 0.0
+                        FrictionCoefficient: 0.0
+                        MaximumRecoveryVelocity: 0.0
+                        CollisionGroup: {}
+                        ContactEventHandler: !Stride.BepuPhysics.Definitions.Trigger,Stride.BepuPhysics {}
+                        Kinematic: true
+                        Gravity: false
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
                 BasePartId: d9a9e123-b76c-4584-beef-96a502353fcb
@@ -73,25 +71,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             0707094ccff2491c5baac21987137d36: ref!! f93fcbbb-3a7e-4d37-9cce-72a5a3f0e709
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: a774aeab-adc8-4dc1-8fdf-b1c5cbb55c8c
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 1.0
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 150.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: 1d299fda-7add-4645-8ecb-2cb8c515bcfc:Modelos/Largo/ColliderLargo
+                    d17331d7302abaf4371b755a657407a4: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 4e1c9672-f6d1-4046-b9eb-c3daefa3cab3
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                3cbd961829e4836da5be69a14c326f5d: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 150.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 5519a75a-13cf-41b2-a949-0f81b3c86397:Modelos/Largo/ColliderLargo
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c3e1eb07-569c-4430-b6df-621730483430:Prefabs/Largo
                 BasePartId: 7aee0956-0800-4c88-93ee-0d281fcf29e6
@@ -108,25 +108,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             0bd95e03056db96f01bbb7c07e1566e6: ref!! 55fc6b5f-aec1-4c55-9f2d-ad5b9cf7ab6f
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: d39e5ee6-c78a-450d-a4cc-80c7f9600190
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 1.0
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 150.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: 1d299fda-7add-4645-8ecb-2cb8c515bcfc:Modelos/Largo/ColliderLargo
+                    d17331d7302abaf4371b755a657407a4: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 4329172c-baf1-4f18-a0ce-d1902c3a22ae
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                3cbd961829e4836da5be69a14c326f5d: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 150.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 5519a75a-13cf-41b2-a949-0f81b3c86397:Modelos/Largo/ColliderLargo
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c3e1eb07-569c-4430-b6df-621730483430:Prefabs/Largo
                 BasePartId: 7aee0956-0800-4c88-93ee-0d281fcf29e6
@@ -146,7 +148,7 @@ Hierarchy:
                     47c776c90758944c8aa93b0dd9548ed8: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: f66f2b33-7efd-433e-acd5-247c23519482
                         tipoBloque: largo
-                        cuerpo: ref!! f9b454f6-2116-40ab-b5b4-37dad40b7cc4
+                        cuerpo: ref!! 6249d060-7fdb-4b02-9cce-beee973c17f1
                     be4fd501d5699d2814325bbdff4f341e: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: aaae456e-35f0-4be6-8856-1493fe7b5a2b
             Base:
@@ -187,7 +189,7 @@ Hierarchy:
                     15b088ae1de7b53b1141ea0a122b4481: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: 63033029-b9fb-4bf7-881b-815180a9d172
                         tipoBloque: corto
-                        cuerpo: ref!! 3b56134c-5fb5-4133-a9ec-e88e4ed4f28b
+                        cuerpo: ref!! 667e01b3-f903-4df7-9d5a-42f289ae36c4
                     29f749d03c2d7ee70603ad2404eaf215: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 46275e70-7621-4de0-b07b-84e300ec210c
             Base:
@@ -209,7 +211,7 @@ Hierarchy:
                     15b088ae1de7b53b1141ea0a122b4481: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: 6e8413ab-69a9-409b-8773-a7cca418628d
                         tipoBloque: corto
-                        cuerpo: ref!! 38d958b6-10fc-4387-a4f3-a3ecb0871ae0
+                        cuerpo: ref!! 62594471-8b9b-4fd6-b9cb-07d30f6fc21c
                     29f749d03c2d7ee70603ad2404eaf215: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 37994365-3e3b-436f-8cd3-1d175007c912
             Base:
@@ -231,7 +233,7 @@ Hierarchy:
                     47c776c90758944c8aa93b0dd9548ed8: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: d0554128-3014-4a45-a06c-10652d24a8a1
                         tipoBloque: largo
-                        cuerpo: ref!! 690e12cd-c916-49d7-a7ae-0df12b7fda2e
+                        cuerpo: ref!! 71f2ad9a-d8c6-414a-a227-7689eb47d536
                     be4fd501d5699d2814325bbdff4f341e: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 357d419c-7e5b-4da6-a5c2-62ab30c53812
             Base:
@@ -253,7 +255,7 @@ Hierarchy:
                     47c776c90758944c8aa93b0dd9548ed8: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: bfdcfa78-8897-47de-9a46-9a3d580e592e
                         tipoBloque: largo
-                        cuerpo: ref!! 5ec2a448-0bde-4571-8cd3-979a90e93240
+                        cuerpo: ref!! 025bfc69-62cf-4560-b822-7f1d46f09633
                     be4fd501d5699d2814325bbdff4f341e: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 77a203e5-797e-42a8-8de9-7d54142a215d
             Base:
@@ -272,25 +274,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             a38b0986ec75e6dcdb0d79d1519e05da: ref!! 19099c83-04f0-4f3e-8f03-3f4bc5daf1d5
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: 3ff628a2-82e5-450f-a273-2457314b769e
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 0.8
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 100.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: de9d15ca-af70-4d5c-b871-69bb333d0816:Modelos/Corto/ColliderCorto
+                    9c1ccedc532cbfd78b069057523106ee: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 9daab5aa-804c-4a8d-a979-ae7d3271f061
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                ccd0e04895e1f4758fce9a9da7c11684: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 100.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 066f9f16-e18b-4d8f-a141-6bf68faf5d2e:Modelos/Corto/ColliderCorto
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 0.8
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: 864e169b-2a80-474f-a57e-46254e13758d:Prefabs/Corto
                 BasePartId: cba927cc-2354-4112-a312-644e88b8deda
@@ -325,25 +329,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             42f014c7f3093a9dff1362fe097ad5f1: ref!! 59ccf012-781e-463a-9a3b-2c643db012ec
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: 6ea07220-28cb-48e6-90a8-46bb59a3bb30
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 0.8
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 100.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: de9d15ca-af70-4d5c-b871-69bb333d0816:Modelos/Corto/ColliderCorto
+                    9c1ccedc532cbfd78b069057523106ee: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 18867f6c-7ae1-41b4-bf13-bfbe133a4f82
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                ccd0e04895e1f4758fce9a9da7c11684: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 100.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 066f9f16-e18b-4d8f-a141-6bf68faf5d2e:Modelos/Corto/ColliderCorto
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 0.8
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: 864e169b-2a80-474f-a57e-46254e13758d:Prefabs/Corto
                 BasePartId: cba927cc-2354-4112-a312-644e88b8deda
@@ -363,7 +369,7 @@ Hierarchy:
                     15b088ae1de7b53b1141ea0a122b4481: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: b303d27c-5292-488a-a7ae-7cf9248bcc06
                         tipoBloque: corto
-                        cuerpo: ref!! a06281c9-f4a9-4760-b3c1-5555f4598a30
+                        cuerpo: ref!! 28d036c5-251a-468d-b40a-425ac600dfe9
                     29f749d03c2d7ee70603ad2404eaf215: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 06e6bed0-3c86-4825-b812-4d612cbcd2f0
             Base:
@@ -381,27 +387,37 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             64104189616f06a939f1c47ad1eeb2e1: ref!! af77dbf7-69f5-4213-85fd-9194d879e907
-                    a1acdcd205fd97b1fa283b1c4342baa9: !RigidbodyComponent
-                        Id: 2fc6263a-d3ba-4c2e-80ef-5ec9b1610b3f
-                        CollisionGroup: CharacterFilter
-                        CanCollideWith: DefaultFilter, StaticFilter, DebrisFilter, SensorTrigger, CharacterFilter, CustomFilter1, CustomFilter2, CustomFilter3, CustomFilter4, CustomFilter5, CustomFilter6, CustomFilter7, CustomFilter8, CustomFilter9, CustomFilter10
-                        CanSleep: false
-                        Restitution: 0.2
-                        Friction: 0.5
-                        RollingFriction: 0.5
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 400.0
-                        LinearDamping: 0.2
-                        AngularDamping: 0.2
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            4c0d41a2222dad232c72a98026fc862d: !ColliderShapeAssetDesc
-                                Shape: 65af9b85-2cc6-4dcb-9772-d9395b9d5a55:Modelos/Estatua/ColliderEstatua
+                    e2e38d8854177c4f895083fbdf30d8ec: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: a6e26ef6-896e-426c-96b3-eef8faed01a3
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
+                                dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
+                                22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
                 BasePartId: 015511fe-f338-4f69-9c22-12f642d54d5f
@@ -421,7 +437,7 @@ Hierarchy:
                     47c776c90758944c8aa93b0dd9548ed8: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: 304dda37-bcc6-448d-b45b-692e00fb99a6
                         tipoBloque: largo
-                        cuerpo: ref!! d39e5ee6-c78a-450d-a4cc-80c7f9600190
+                        cuerpo: ref!! 4329172c-baf1-4f18-a0ce-d1902c3a22ae
                     be4fd501d5699d2814325bbdff4f341e: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 57875822-f00e-4e31-816d-9ba34ac2befc
             Base:
@@ -440,25 +456,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             fba8f8a1c15e9c88aa403882dec714ae: ref!! fbd301f0-0439-47ed-a591-e7f607ba3c09
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: a06281c9-f4a9-4760-b3c1-5555f4598a30
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 0.8
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 100.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: de9d15ca-af70-4d5c-b871-69bb333d0816:Modelos/Corto/ColliderCorto
+                    9c1ccedc532cbfd78b069057523106ee: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 28d036c5-251a-468d-b40a-425ac600dfe9
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                ccd0e04895e1f4758fce9a9da7c11684: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 100.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 066f9f16-e18b-4d8f-a141-6bf68faf5d2e:Modelos/Corto/ColliderCorto
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 0.8
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: 864e169b-2a80-474f-a57e-46254e13758d:Prefabs/Corto
                 BasePartId: cba927cc-2354-4112-a312-644e88b8deda
@@ -478,7 +496,7 @@ Hierarchy:
                     47c776c90758944c8aa93b0dd9548ed8: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: 1a161554-978b-49c8-96e0-28c34e5dcf11
                         tipoBloque: largo
-                        cuerpo: ref!! abf00b1d-0b1d-4739-b82f-730775dc356a
+                        cuerpo: ref!! eda0c6a1-a85f-472a-a5d7-fdb8b8494776
                     be4fd501d5699d2814325bbdff4f341e: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: b95ed956-4b4a-4a75-a8c0-47b4aefc9a71
             Base:
@@ -515,25 +533,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             cc79d758d02c4342cd3065563002e8a3: ref!! 6b43f4bb-af5a-438b-ae0b-3fa2e56131d6
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: 5cad5f40-aedb-4340-a7cd-a135b8d080b0
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 0.8
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 100.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: de9d15ca-af70-4d5c-b871-69bb333d0816:Modelos/Corto/ColliderCorto
+                    9c1ccedc532cbfd78b069057523106ee: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 4499b989-0317-4cd6-9cba-a03c3815f90d
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                ccd0e04895e1f4758fce9a9da7c11684: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 100.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 066f9f16-e18b-4d8f-a141-6bf68faf5d2e:Modelos/Corto/ColliderCorto
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 0.8
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: 864e169b-2a80-474f-a57e-46254e13758d:Prefabs/Corto
                 BasePartId: cba927cc-2354-4112-a312-644e88b8deda
@@ -545,32 +565,30 @@ Hierarchy:
                     aae717941d47dadafb07fc74e51b757a: !TransformComponent
                         Id: 5c7531b3-684f-44b3-b836-615832ed30fb
                         Position: {X: -8.0910235E-07, Y: 2.8, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 1.0, Z: 0.0, W: -4.371139E-08}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
-                    a8fd353544cf04508ed211ef4755f0c3: !RigidbodyComponent
-                        Id: 87318273-f59a-404f-84ac-6f89a86c408b
-                        CollisionGroup: KinematicFilter
-                        CanCollideWith: StaticFilter
-                        CanSleep: false
-                        Restitution: 10.0
-                        Friction: 0.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 0.0
-                        LinearDamping: 0.0
-                        AngularDamping: 0.0
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            3d442588dee3810f5ecc37272eff1133: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 0.2
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    39bf6e7e1dd999f380cd916c59150b36: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 19e57a54-ba93-4550-aa69-7bad96ff6623
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                58ffc8121bcb1a08cccd3d9b924014dd: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.2
+                        SpringFrequency: 10.0
+                        SpringDampingRatio: 1.0
+                        FrictionCoefficient: 0.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
                 BasePartId: f7806c36-9b87-48a7-b4f6-d614ce7c93ab
@@ -582,32 +600,30 @@ Hierarchy:
                     aae717941d47dadafb07fc74e51b757a: !TransformComponent
                         Id: b1aa0f36-1aa5-4708-8fd1-bd1157408bc9
                         Position: {X: -8.0910235E-07, Y: 2.8, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 1.0, Z: 0.0, W: -4.371139E-08}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
-                    a8fd353544cf04508ed211ef4755f0c3: !RigidbodyComponent
-                        Id: c57da3a7-4d9d-43b0-8a1e-dbebc08c22d1
-                        CollisionGroup: KinematicFilter
-                        CanCollideWith: StaticFilter
-                        CanSleep: false
-                        Restitution: 10.0
-                        Friction: 0.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 0.0
-                        LinearDamping: 0.0
-                        AngularDamping: 0.0
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            3d442588dee3810f5ecc37272eff1133: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 0.2
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    39bf6e7e1dd999f380cd916c59150b36: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: a77561bf-4eda-4dc9-be75-b2b63db0f146
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                58ffc8121bcb1a08cccd3d9b924014dd: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.2
+                        SpringFrequency: 10.0
+                        SpringDampingRatio: 1.0
+                        FrictionCoefficient: 0.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
                 BasePartId: f7806c36-9b87-48a7-b4f6-d614ce7c93ab
@@ -661,25 +677,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             92f8cced5c7a232cb46cc4ce51ea7f5d: ref!! 7195d82f-d90a-4641-a7a4-52c2109011be
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: abf00b1d-0b1d-4739-b82f-730775dc356a
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 1.0
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 150.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: 1d299fda-7add-4645-8ecb-2cb8c515bcfc:Modelos/Largo/ColliderLargo
+                    d17331d7302abaf4371b755a657407a4: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: eda0c6a1-a85f-472a-a5d7-fdb8b8494776
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                3cbd961829e4836da5be69a14c326f5d: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 150.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 5519a75a-13cf-41b2-a949-0f81b3c86397:Modelos/Largo/ColliderLargo
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c3e1eb07-569c-4430-b6df-621730483430:Prefabs/Largo
                 BasePartId: 7aee0956-0800-4c88-93ee-0d281fcf29e6
@@ -699,7 +717,7 @@ Hierarchy:
                     15b088ae1de7b53b1141ea0a122b4481: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: 02f6a7be-5ff5-49a3-9081-f7548ada2bc7
                         tipoBloque: corto
-                        cuerpo: ref!! ac75f1a8-8f8a-4289-8608-2c7ce1fdb9f0
+                        cuerpo: ref!! c9065511-0009-4b96-acbf-2e8c70ed6631
                     29f749d03c2d7ee70603ad2404eaf215: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: a33d756f-0bc9-4f5f-9c57-ec67277d3c98
             Base:
@@ -721,7 +739,7 @@ Hierarchy:
                     15b088ae1de7b53b1141ea0a122b4481: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: e798ec11-0f54-4c98-89ed-053c95a9a2bc
                         tipoBloque: corto
-                        cuerpo: ref!! eebc076a-b0eb-4286-84dc-61afa475d27b
+                        cuerpo: ref!! 04229a41-27a8-42d0-9a9d-bc8cd4b167e4
                     29f749d03c2d7ee70603ad2404eaf215: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 42d762d1-35d8-4107-b872-9276f86e3bc9
             Base:
@@ -756,32 +774,30 @@ Hierarchy:
                     aae717941d47dadafb07fc74e51b757a: !TransformComponent
                         Id: c7b28253-fc27-4e41-a00f-801ace29727b
                         Position: {X: -8.0910235E-07, Y: 2.8, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 1.0, Z: 0.0, W: -4.371139E-08}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
-                    a8fd353544cf04508ed211ef4755f0c3: !RigidbodyComponent
-                        Id: c77574a7-61d7-4e13-8ec6-ffc0877895d7
-                        CollisionGroup: KinematicFilter
-                        CanCollideWith: StaticFilter
-                        CanSleep: false
-                        Restitution: 10.0
-                        Friction: 0.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 0.0
-                        LinearDamping: 0.0
-                        AngularDamping: 0.0
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            3d442588dee3810f5ecc37272eff1133: !SphereColliderShapeDesc
-                                Is2D: false
-                                Radius: 0.2
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
+                    39bf6e7e1dd999f380cd916c59150b36: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: cfacfecf-e051-4a3b-9337-e06cf316b7a7
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                58ffc8121bcb1a08cccd3d9b924014dd: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.2
+                        SpringFrequency: 10.0
+                        SpringDampingRatio: 1.0
+                        FrictionCoefficient: 0.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: false
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
                 BasePartId: f7806c36-9b87-48a7-b4f6-d614ce7c93ab
@@ -873,7 +889,7 @@ Hierarchy:
                     15b088ae1de7b53b1141ea0a122b4481: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: e934df0c-8ac0-4dc2-8b40-5568618ba7d1
                         tipoBloque: corto
-                        cuerpo: ref!! 3ff628a2-82e5-450f-a273-2457314b769e
+                        cuerpo: ref!! 9daab5aa-804c-4a8d-a979-ae7d3271f061
                     29f749d03c2d7ee70603ad2404eaf215: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 581ced72-22e9-4acf-a12e-2424b34b70ce
             Base:
@@ -895,7 +911,7 @@ Hierarchy:
                     47c776c90758944c8aa93b0dd9548ed8: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: 146fb9cd-ac6b-4718-a440-a01a4a660fdf
                         tipoBloque: largo
-                        cuerpo: ref!! a774aeab-adc8-4dc1-8fdf-b1c5cbb55c8c
+                        cuerpo: ref!! 4e1c9672-f6d1-4046-b9eb-c3daefa3cab3
                     be4fd501d5699d2814325bbdff4f341e: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 3f78547d-51c9-402c-b07c-9e67c930a834
             Base:
@@ -938,13 +954,13 @@ Hierarchy:
                     74bf11dd4dd7e8fa7f6dd5d9df36ec37: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: 23e1144c-2d62-42dd-9408-4149f4c9133e
                         tipoBloque: estatua
-                        cuerpo: ref!! 3cbb0154-d552-41d6-81a8-5a2b2415790f
+                        cuerpo: ref!! 1cdc3c6a-d7ef-40ef-b736-900de3ed3c81
                     fb06c492109ce5cf0499d7d8846d1f46: !Terracota.ControladorEstatua,Terracota.Proyecto
                         Id: 1a228806-1ddb-48ef-b990-73b54a7a8772
                         jugador: nada
-                        cuerpo: ref!! 3cbb0154-d552-41d6-81a8-5a2b2415790f
-                        cabeza: ref!! 169196dd-d971-42a4-8664-722294dfd1aa
-                        lanza: ref!! c77574a7-61d7-4e13-8ec6-ffc0877895d7
+                        cuerpo: ref!! 1cdc3c6a-d7ef-40ef-b736-900de3ed3c81
+                        cabeza: ref!! ea3276f5-56eb-4a5c-9b31-3367cfda781e
+                        lanza: ref!! cfacfecf-e051-4a3b-9337-e06cf316b7a7
                     65e0ce82b10ff7a08a25a37be73a73db: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: a6d0128c-2afe-4d8f-bf1b-017affb28366
             Base:
@@ -963,6 +979,7 @@ Hierarchy:
                         Children: {}
                     e1a4032bfb8ca34a91ef6453f0a94d7d: !ModelComponent
                         Id: 34e0d9d2-e6c8-4717-814a-6848f2e93f8f
+                        Enabled*: true
                         Model: 6a0770d0-5e69-4d2c-95e9-aa85a56916ca:Modelos/Estatua/Mono
                         Materials: {}
             Base:
@@ -981,25 +998,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             67b64bd82d1049d78d2b2d10562a728a: ref!! 1dfbb2d4-1305-42bb-af85-112e0f6e2a9e
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: 5ec2a448-0bde-4571-8cd3-979a90e93240
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 1.0
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 150.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: 1d299fda-7add-4645-8ecb-2cb8c515bcfc:Modelos/Largo/ColliderLargo
+                    d17331d7302abaf4371b755a657407a4: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 025bfc69-62cf-4560-b822-7f1d46f09633
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                3cbd961829e4836da5be69a14c326f5d: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 150.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 5519a75a-13cf-41b2-a949-0f81b3c86397:Modelos/Largo/ColliderLargo
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c3e1eb07-569c-4430-b6df-621730483430:Prefabs/Largo
                 BasePartId: 7aee0956-0800-4c88-93ee-0d281fcf29e6
@@ -1016,25 +1035,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             24aa65f2735f25127ecdf8e062fc1435: ref!! e4a02886-f6fc-4d26-a63d-c9e40a121fa5
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: ac75f1a8-8f8a-4289-8608-2c7ce1fdb9f0
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 0.8
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 100.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: de9d15ca-af70-4d5c-b871-69bb333d0816:Modelos/Corto/ColliderCorto
+                    9c1ccedc532cbfd78b069057523106ee: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: c9065511-0009-4b96-acbf-2e8c70ed6631
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                ccd0e04895e1f4758fce9a9da7c11684: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 100.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 066f9f16-e18b-4d8f-a141-6bf68faf5d2e:Modelos/Corto/ColliderCorto
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 0.8
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: 864e169b-2a80-474f-a57e-46254e13758d:Prefabs/Corto
                 BasePartId: cba927cc-2354-4112-a312-644e88b8deda
@@ -1086,25 +1107,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             53839162e20c7ccd135cc285b2d7d4e0: ref!! f7852cad-d3e5-4e2e-9204-02e98f2cef24
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: 3b56134c-5fb5-4133-a9ec-e88e4ed4f28b
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 0.8
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 100.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: de9d15ca-af70-4d5c-b871-69bb333d0816:Modelos/Corto/ColliderCorto
+                    9c1ccedc532cbfd78b069057523106ee: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 667e01b3-f903-4df7-9d5a-42f289ae36c4
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                ccd0e04895e1f4758fce9a9da7c11684: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 100.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 066f9f16-e18b-4d8f-a141-6bf68faf5d2e:Modelos/Corto/ColliderCorto
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 0.8
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: 864e169b-2a80-474f-a57e-46254e13758d:Prefabs/Corto
                 BasePartId: cba927cc-2354-4112-a312-644e88b8deda
@@ -1163,7 +1186,7 @@ Hierarchy:
                     15b088ae1de7b53b1141ea0a122b4481: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: f744480d-6bbc-43b4-a546-01cad6d626f6
                         tipoBloque: corto
-                        cuerpo: ref!! ad0dd86d-ed0b-4e89-9ca5-6811b189aa6f
+                        cuerpo: ref!! 3ae55fcd-f29e-46c1-9e35-4a20f9548290
                     29f749d03c2d7ee70603ad2404eaf215: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 6476e83f-d6ce-4362-ad3f-2074ed4c2b79
             Base:
@@ -1176,33 +1199,31 @@ Hierarchy:
                 Components:
                     aae717941d47dadafb07fc74e51b757a: !TransformComponent
                         Id: fa7bcb73-1218-4ee7-b925-dd023054cc58
-                        Position: {X: 0.0, Y: 1.9, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 1.0, Z: 0.0, W: -4.371139E-08}
-                        Scale: {X: 1.0, Y: 0.2, Z: 1.0}
+                        Position: {X: 0.0, Y: 1.8, Z: 0.0}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
-                    a8fd353544cf04508ed211ef4755f0c3: !RigidbodyComponent
-                        Id: 169196dd-d971-42a4-8664-722294dfd1aa
-                        CollisionGroup: KinematicFilter
-                        CanCollideWith: SensorTrigger
-                        CanSleep: false
-                        Restitution: 0.0
-                        Friction: 0.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: true
-                        IsKinematic: true
-                        Mass: 0.0
-                        LinearDamping: 0.0
-                        AngularDamping: 0.0
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            3d442588dee3810f5ecc37272eff1133: !CylinderColliderShapeDesc
-                                Radius: 0.525
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
-                                LocalRotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                    6bd43f7b9e2cb617e245b3c7d029fa32: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: ea3276f5-56eb-4a5c-9b31-3367cfda781e
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                a7c496f4e2408d67bf14cbbb18d1b2bb: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.4
+                        SpringFrequency: 0.0
+                        SpringDampingRatio: 0.0
+                        FrictionCoefficient: 0.0
+                        MaximumRecoveryVelocity: 0.0
+                        CollisionGroup: {}
+                        ContactEventHandler: !Stride.BepuPhysics.Definitions.Trigger,Stride.BepuPhysics {}
+                        Kinematic: true
+                        Gravity: false
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
                 BasePartId: d9a9e123-b76c-4584-beef-96a502353fcb
@@ -1219,25 +1240,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             b37c46c30e551c90167240b8faae0765: ref!! d94c0b77-f2be-4e08-8f39-b1f795f72719
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: 38d958b6-10fc-4387-a4f3-a3ecb0871ae0
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 0.8
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 100.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: de9d15ca-af70-4d5c-b871-69bb333d0816:Modelos/Corto/ColliderCorto
+                    9c1ccedc532cbfd78b069057523106ee: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 62594471-8b9b-4fd6-b9cb-07d30f6fc21c
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                ccd0e04895e1f4758fce9a9da7c11684: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 100.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 066f9f16-e18b-4d8f-a141-6bf68faf5d2e:Modelos/Corto/ColliderCorto
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 0.8
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: 864e169b-2a80-474f-a57e-46254e13758d:Prefabs/Corto
                 BasePartId: cba927cc-2354-4112-a312-644e88b8deda
@@ -1257,7 +1280,7 @@ Hierarchy:
                     15b088ae1de7b53b1141ea0a122b4481: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: bc22f17e-4cb9-4080-aed1-ee700c0fe26b
                         tipoBloque: corto
-                        cuerpo: ref!! 6ea07220-28cb-48e6-90a8-46bb59a3bb30
+                        cuerpo: ref!! 18867f6c-7ae1-41b4-bf13-bfbe133a4f82
                     29f749d03c2d7ee70603ad2404eaf215: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 64ed16c8-e656-489e-bed5-6e3047f96872
             Base:
@@ -1279,7 +1302,7 @@ Hierarchy:
                     15b088ae1de7b53b1141ea0a122b4481: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: 522700c4-8f13-4147-bb61-490b40786224
                         tipoBloque: corto
-                        cuerpo: ref!! 5cad5f40-aedb-4340-a7cd-a135b8d080b0
+                        cuerpo: ref!! 4499b989-0317-4cd6-9cba-a03c3815f90d
                     29f749d03c2d7ee70603ad2404eaf215: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 11483d38-bc0c-405a-9aa5-20e45ebaac6e
             Base:
@@ -1352,25 +1375,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             2665972e2815cb05fd324ad5f674d6db: ref!! 0a4322fe-d7c6-47b7-a538-9176157b449c
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: ad0dd86d-ed0b-4e89-9ca5-6811b189aa6f
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 0.8
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 100.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: de9d15ca-af70-4d5c-b871-69bb333d0816:Modelos/Corto/ColliderCorto
+                    9c1ccedc532cbfd78b069057523106ee: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 3ae55fcd-f29e-46c1-9e35-4a20f9548290
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                ccd0e04895e1f4758fce9a9da7c11684: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 100.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 066f9f16-e18b-4d8f-a141-6bf68faf5d2e:Modelos/Corto/ColliderCorto
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 0.8
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: 864e169b-2a80-474f-a57e-46254e13758d:Prefabs/Corto
                 BasePartId: cba927cc-2354-4112-a312-644e88b8deda
@@ -1386,27 +1411,37 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             0214e581843ddbc73558925f78c5ddb2: ref!! 71627035-72cf-49db-a5b1-787821b6f490
-                    a1acdcd205fd97b1fa283b1c4342baa9: !RigidbodyComponent
-                        Id: f7b9ace7-b9fb-4ec3-b090-ab20cb59edb5
-                        CollisionGroup: CharacterFilter
-                        CanCollideWith: DefaultFilter, StaticFilter, DebrisFilter, SensorTrigger, CharacterFilter, CustomFilter1, CustomFilter2, CustomFilter3, CustomFilter4, CustomFilter5, CustomFilter6, CustomFilter7, CustomFilter8, CustomFilter9, CustomFilter10
-                        CanSleep: false
-                        Restitution: 0.2
-                        Friction: 0.5
-                        RollingFriction: 0.5
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 400.0
-                        LinearDamping: 0.2
-                        AngularDamping: 0.2
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            4c0d41a2222dad232c72a98026fc862d: !ColliderShapeAssetDesc
-                                Shape: 65af9b85-2cc6-4dcb-9772-d9395b9d5a55:Modelos/Estatua/ColliderEstatua
+                    e2e38d8854177c4f895083fbdf30d8ec: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 9838c149-ce9d-4eb3-b5b8-aa8ddfda5211
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
+                                dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
+                                22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
                 BasePartId: 015511fe-f338-4f69-9c22-12f642d54d5f
@@ -1417,33 +1452,31 @@ Hierarchy:
                 Components:
                     aae717941d47dadafb07fc74e51b757a: !TransformComponent
                         Id: 73b8bcaa-1bdf-4e6e-b8d2-88d61abcc797
-                        Position: {X: 0.0, Y: 1.9, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 1.0, Z: 0.0, W: -4.371139E-08}
-                        Scale: {X: 1.0, Y: 0.2, Z: 1.0}
+                        Position: {X: 0.0, Y: 1.8, Z: 0.0}
+                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
-                    a8fd353544cf04508ed211ef4755f0c3: !RigidbodyComponent
-                        Id: 9cd1cd18-488d-43fe-be36-cccf7abe4b12
-                        CollisionGroup: KinematicFilter
-                        CanCollideWith: SensorTrigger
-                        CanSleep: false
-                        Restitution: 0.0
-                        Friction: 0.0
-                        RollingFriction: 0.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: true
-                        IsKinematic: true
-                        Mass: 0.0
-                        LinearDamping: 0.0
-                        AngularDamping: 0.0
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            3d442588dee3810f5ecc37272eff1133: !CylinderColliderShapeDesc
-                                Radius: 0.525
-                                LocalOffset: {X: 0.0, Y: 0.0, Z: 0.0}
-                                LocalRotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                    6bd43f7b9e2cb617e245b3c7d029fa32: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 5fe54e58-d569-4482-9b2d-62d5d6c41507
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                a7c496f4e2408d67bf14cbbb18d1b2bb: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.4
+                        SpringFrequency: 0.0
+                        SpringDampingRatio: 0.0
+                        FrictionCoefficient: 0.0
+                        MaximumRecoveryVelocity: 0.0
+                        CollisionGroup: {}
+                        ContactEventHandler: !Stride.BepuPhysics.Definitions.Trigger,Stride.BepuPhysics {}
+                        Kinematic: true
+                        Gravity: false
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
                 BasePartId: d9a9e123-b76c-4584-beef-96a502353fcb
@@ -1463,13 +1496,13 @@ Hierarchy:
                     74bf11dd4dd7e8fa7f6dd5d9df36ec37: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: fe89aba3-33ee-4f78-a7b8-3984bfda08de
                         tipoBloque: estatua
-                        cuerpo: ref!! 2fc6263a-d3ba-4c2e-80ef-5ec9b1610b3f
+                        cuerpo: ref!! a6e26ef6-896e-426c-96b3-eef8faed01a3
                     fb06c492109ce5cf0499d7d8846d1f46: !Terracota.ControladorEstatua,Terracota.Proyecto
                         Id: 015b5e00-bdaa-47bb-8863-63d868f8677e
                         jugador: nada
-                        cuerpo: ref!! 2fc6263a-d3ba-4c2e-80ef-5ec9b1610b3f
-                        cabeza: ref!! 9cd1cd18-488d-43fe-be36-cccf7abe4b12
-                        lanza: ref!! c57da3a7-4d9d-43b0-8a1e-dbebc08c22d1
+                        cuerpo: ref!! a6e26ef6-896e-426c-96b3-eef8faed01a3
+                        cabeza: ref!! 5fe54e58-d569-4482-9b2d-62d5d6c41507
+                        lanza: ref!! a77561bf-4eda-4dc9-be75-b2b63db0f146
                     65e0ce82b10ff7a08a25a37be73a73db: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: fb80cd42-85b1-404e-9111-d06dfcc10d63
             Base:
@@ -1505,27 +1538,37 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             dff5f4f78c977de09bce269730794968: ref!! f527cc0e-de18-4597-9277-5cf1e38267c4
-                    a1acdcd205fd97b1fa283b1c4342baa9: !RigidbodyComponent
-                        Id: 3cbb0154-d552-41d6-81a8-5a2b2415790f
-                        CollisionGroup: CharacterFilter
-                        CanCollideWith: DefaultFilter, StaticFilter, DebrisFilter, SensorTrigger, CharacterFilter, CustomFilter1, CustomFilter2, CustomFilter3, CustomFilter4, CustomFilter5, CustomFilter6, CustomFilter7, CustomFilter8, CustomFilter9, CustomFilter10
-                        CanSleep: false
-                        Restitution: 0.2
-                        Friction: 0.5
-                        RollingFriction: 0.5
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 400.0
-                        LinearDamping: 0.2
-                        AngularDamping: 0.2
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            4c0d41a2222dad232c72a98026fc862d: !ColliderShapeAssetDesc
-                                Shape: 65af9b85-2cc6-4dcb-9772-d9395b9d5a55:Modelos/Estatua/ColliderEstatua
+                    e2e38d8854177c4f895083fbdf30d8ec: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 1cdc3c6a-d7ef-40ef-b736-900de3ed3c81
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
+                                dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
+                                22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
                 BasePartId: 015511fe-f338-4f69-9c22-12f642d54d5f
@@ -1582,13 +1625,13 @@ Hierarchy:
                     74bf11dd4dd7e8fa7f6dd5d9df36ec37: !Terracota.ElementoBloque,Terracota.Proyecto
                         Id: deac03d6-4c7d-4a3e-87c8-c153858a35b9
                         tipoBloque: estatua
-                        cuerpo: ref!! f7b9ace7-b9fb-4ec3-b090-ab20cb59edb5
+                        cuerpo: ref!! 9838c149-ce9d-4eb3-b5b8-aa8ddfda5211
                     fb06c492109ce5cf0499d7d8846d1f46: !Terracota.ControladorEstatua,Terracota.Proyecto
                         Id: 30f3db75-db6e-4f52-ac58-937d9c424055
                         jugador: nada
-                        cuerpo: ref!! f7b9ace7-b9fb-4ec3-b090-ab20cb59edb5
-                        cabeza: ref!! 45cd0fc1-4cb1-4f08-a451-fd2bdf10c60b
-                        lanza: ref!! 87318273-f59a-404f-84ac-6f89a86c408b
+                        cuerpo: ref!! 9838c149-ce9d-4eb3-b5b8-aa8ddfda5211
+                        cabeza: ref!! 18b9cd12-cef4-44cd-b104-4c3456eef392
+                        lanza: ref!! 19e57a54-ba93-4550-aa69-7bad96ff6623
                     65e0ce82b10ff7a08a25a37be73a73db: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: dde7d11d-1671-4c7e-8fe6-bc0adb47a496
             Base:
@@ -1625,25 +1668,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             b34bd2690bab168dc9d30daefb833ca7: ref!! 78358e0f-4fe7-48d0-93d2-7832c49cc4a8
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: eebc076a-b0eb-4286-84dc-61afa475d27b
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 0.8
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 100.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: de9d15ca-af70-4d5c-b871-69bb333d0816:Modelos/Corto/ColliderCorto
+                    9c1ccedc532cbfd78b069057523106ee: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 04229a41-27a8-42d0-9a9d-bc8cd4b167e4
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                ccd0e04895e1f4758fce9a9da7c11684: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 100.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 066f9f16-e18b-4d8f-a141-6bf68faf5d2e:Modelos/Corto/ColliderCorto
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 0.8
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: 864e169b-2a80-474f-a57e-46254e13758d:Prefabs/Corto
                 BasePartId: cba927cc-2354-4112-a312-644e88b8deda
@@ -1660,25 +1705,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             36dd3dd60fb8a337c9129caec3d6c19a: ref!! e0263ae7-69d8-4826-acd7-06b128846f05
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: 690e12cd-c916-49d7-a7ae-0df12b7fda2e
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 1.0
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 150.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: 1d299fda-7add-4645-8ecb-2cb8c515bcfc:Modelos/Largo/ColliderLargo
+                    d17331d7302abaf4371b755a657407a4: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 71f2ad9a-d8c6-414a-a227-7689eb47d536
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                3cbd961829e4836da5be69a14c326f5d: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 150.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 5519a75a-13cf-41b2-a949-0f81b3c86397:Modelos/Largo/ColliderLargo
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c3e1eb07-569c-4430-b6df-621730483430:Prefabs/Largo
                 BasePartId: 7aee0956-0800-4c88-93ee-0d281fcf29e6
@@ -1713,25 +1760,27 @@ Hierarchy:
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children:
                             f3bca42088aa406d1cdb41c90a8b9c7d: ref!! b74122f7-880b-44ed-adee-a9f4c77226c0
-                    b583fa0f4bdfe124afd71b85ac43b0c5: !RigidbodyComponent
-                        Id: f9b454f6-2116-40ab-b5b4-37dad40b7cc4
-                        CanSleep: true
-                        Restitution: 0.2
-                        Friction: 1.0
-                        RollingFriction: 1.0
-                        CcdMotionThreshold: 0.0
-                        CcdSweptSphereRadius: 0.0
-                        IsTrigger: false
-                        IsKinematic: true
-                        Mass: 150.0
-                        LinearDamping: 0.1
-                        AngularDamping: 0.1
-                        OverrideGravity: false
-                        Gravity: {X: 0.0, Y: 0.0, Z: 0.0}
-                        NodeName: null
-                        ColliderShapes:
-                            8517c1f713513840c83942d7e32c2cd6: !ColliderShapeAssetDesc
-                                Shape: 1d299fda-7add-4645-8ecb-2cb8c515bcfc:Modelos/Largo/ColliderLargo
+                    d17331d7302abaf4371b755a657407a4: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
+                        Id: 6249d060-7fdb-4b02-9cce-beee973c17f1
+                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
+                            Colliders:
+                                3cbd961829e4836da5be69a14c326f5d: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
+                                    Mass: 150.0
+                                    PositionLocal: {X: 0.0, Y: -0.5, Z: 0.0}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Hull: 5519a75a-13cf-41b2-a949-0f81b3c86397:Modelos/Largo/ColliderLargo
+                        SpringFrequency: 20.0
+                        SpringDampingRatio: 2.0
+                        FrictionCoefficient: 1.0
+                        MaximumRecoveryVelocity: 1000.0
+                        CollisionGroup: {}
+                        ContactEventHandler: null
+                        Kinematic: true
+                        Gravity: true
+                        ContinuousDetectionMode: Discrete
+                        InterpolationMode: None
+                        SleepThreshold: 0.01
+                        MinimumTimestepCountUnderThreshold: 32
             Base:
                 BasePartAsset: c3e1eb07-569c-4430-b6df-621730483430:Prefabs/Largo
                 BasePartId: 7aee0956-0800-4c88-93ee-0d281fcf29e6
