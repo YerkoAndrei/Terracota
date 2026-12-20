@@ -1,9 +1,5 @@
-﻿using System;
-using System.IO;
-using System.Text;
+﻿using System.Text;
 using System.Text.Json;
-using System.Linq;
-using System.Collections.Generic;
 using Stride.Engine;
 
 namespace Terracota;
@@ -64,7 +60,7 @@ public class SistemaMemoria : StartupScript
         var fortalezas = CargarFortalezas(false);
 
         // Sobreescribe o niega escritura
-        var fortalezaEnRanura = fortalezas.Where(o => o.Nombre == nombre).FirstOrDefault();
+        var fortalezaEnRanura = fortalezas.FirstOrDefault(o => o.Nombre == nombre);
         if (fortalezaEnRanura != null)
         {
             if (sobreescribir)
@@ -101,13 +97,13 @@ public class SistemaMemoria : StartupScript
     public static Fortaleza ObtenerFortaleza(string nombre)
     {
         var fortalezas = CargarFortalezas(true);
-        return fortalezas.Where(o => o.Nombre == nombre).FirstOrDefault();
+        return fortalezas.FirstOrDefault(o => o.Nombre == nombre);
     }
 
     public static bool EliminarFortaleza(string nombre)
     {
         var fortalezas = CargarFortalezas(false);
-        var fortaleza = fortalezas.Where(o => o.Nombre == nombre).FirstOrDefault();
+        var fortaleza = fortalezas.FirstOrDefault(o => o.Nombre == nombre);
 
         if (fortaleza == null)
             return false;

@@ -1,10 +1,7 @@
-﻿using System;
-using Stride.Core.Mathematics;
+﻿using Stride.Engine;
 using Stride.Input;
-using Stride.Engine;
+using Stride.Core.Mathematics;
 using Stride.Particles.Components;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Terracota;
 
@@ -51,7 +48,7 @@ public class ControladorCañón : SyncScript
         interfaz = _controladorInterfaz;
 
         // Encuentra proyectiles en raíz escena
-        bola = Entity.Scene.Entities.Where(o => o.Get<ControladorBola>() != null && o.Get<ControladorBola>().tipoProyectil == TipoProyectil.bola && o.Get<ControladorBola>().tipoJugador == tipoJugador).FirstOrDefault().Get<ControladorBola>();
+        bola = Entity.Scene.Entities.FirstOrDefault(o => o.Get<ControladorBola>() != null && o.Get<ControladorBola>().tipoProyectil == TipoProyectil.bola && o.Get<ControladorBola>().tipoJugador == tipoJugador).Get<ControladorBola>();
 
         metralla = new List<ControladorBola>();
         var metrallaEncontrada = Entity.Scene.Entities.Where(o => o.Get<ControladorBola>() != null && o.Get<ControladorBola>().tipoProyectil == TipoProyectil.metralla && o.Get<ControladorBola>().tipoJugador == tipoJugador).ToArray();

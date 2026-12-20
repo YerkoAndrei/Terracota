@@ -1,8 +1,6 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using Stride.Core.Mathematics;
-using Stride.Engine;
+﻿using Stride.Engine;
 using Stride.Physics;
+using Stride.Core.Mathematics;
 
 namespace Terracota;
 
@@ -96,7 +94,7 @@ public class ControladorSensor : StartupScript
 
     public bool EsPosibleColocar()
     {
-        return !(cuerpo.Collisions.Where(o => o.ColliderA.Entity.Name.Contains("Límite") || o.ColliderB.Entity.Name.Contains("Límite")).Count() > 0);
+        return !(cuerpo.Collisions.Count(o => o.ColliderA.Entity.Name.Contains("Límite") || o.ColliderB.Entity.Name.Contains("Límite")) > 0);
     }
 
     public void Rotar(float rotación)

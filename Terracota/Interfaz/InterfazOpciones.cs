@@ -1,6 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Globalization;
+﻿using System.Globalization;
 using Stride.Engine;
 using Stride.UI.Controls;
 using Stride.UI;
@@ -308,7 +306,7 @@ public class InterfazOpciones : StartupScript
 
     private void ActualizaSombras()
     {
-        var controladorLuces = SceneSystem.SceneInstance.RootScene.Children[0].Entities.Where(o => o.Get<ControladorSombras>() != null).FirstOrDefault();
+        var controladorLuces = SceneSystem.SceneInstance.RootScene.Children[0].Entities.FirstOrDefault(o => o.Get<ControladorSombras>() != null);
         controladorLuces.Get<ControladorSombras>().ActualizarSombras();
     }
 

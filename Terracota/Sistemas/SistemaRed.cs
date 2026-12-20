@@ -1,8 +1,5 @@
-﻿using System.Linq;
-using System.Text;
+﻿using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
-using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
 using System.Timers;
@@ -334,7 +331,7 @@ public class SistemaRed : StartupScript
     private static void MostrarInvitación(Conexión conexión)
     {
         // Obtención interfaz
-        var interfaz = instancia.SceneSystem.SceneInstance.RootScene.Children[0].Entities.Where(o => o.Get<InterfazMenú>() != null).FirstOrDefault().Get<InterfazMenú>();
+        var interfaz = instancia.SceneSystem.SceneInstance.RootScene.Children[0].Entities.FirstOrDefault(o => o.Get<InterfazMenú>() != null).Get<InterfazMenú>();
         interfaz.MostrarInvitación(conexión);
     }
 
@@ -378,14 +375,14 @@ public class SistemaRed : StartupScript
     private static void ComenzarRuleta()
     {
         // Obtención interfaz
-        var elección = instancia.SceneSystem.SceneInstance.RootScene.Children[0].Entities.Where(o => o.Get<InterfazElecciónRemota>() != null).FirstOrDefault().Get<InterfazElecciónRemota>();
+        var elección = instancia.SceneSystem.SceneInstance.RootScene.Children[0].Entities.FirstOrDefault(o => o.Get<InterfazElecciónRemota>() != null).Get<InterfazElecciónRemota>();
         elección.ComenzarRuleta();
     }
 
     private static void FinalizarRuleta(bool ganaAnfitrión)
     {
         // Obtención interfaz
-        var elección = instancia.SceneSystem.SceneInstance.RootScene.Children[0].Entities.Where(o => o.Get<InterfazElecciónRemota>() != null).FirstOrDefault().Get<InterfazElecciónRemota>();
+        var elección = instancia.SceneSystem.SceneInstance.RootScene.Children[0].Entities.FirstOrDefault(o => o.Get<InterfazElecciónRemota>() != null).Get<InterfazElecciónRemota>();
         elección.ComenzarPartida(ganaAnfitrión);
     }
 
@@ -397,7 +394,7 @@ public class SistemaRed : StartupScript
     public static void Conectar()
     {
         // Obtención controlador
-        controlador = instancia.SceneSystem.SceneInstance.RootScene.Children[0].Entities.Where(o => o.Get<ControladorPartidaRemota>() != null).FirstOrDefault().Get<ControladorPartidaRemota>();
+        controlador = instancia.SceneSystem.SceneInstance.RootScene.Children[0].Entities.FirstOrDefault(o => o.Get<ControladorPartidaRemota>() != null).Get<ControladorPartidaRemota>();
         conectado = true;
     }
 
