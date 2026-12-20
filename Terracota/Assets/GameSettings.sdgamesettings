@@ -26,5 +26,24 @@ Defaults:
         FixedTimeStep: 0.016666668
         MaxTickDuration: 0.008333334
         Gravity: {X: 0.0, Y: -10.0, Z: 0.0}
+    - !Stride.BepuPhysics.BepuConfiguration,Stride.BepuPhysics
+        BepuSimulations:
+            -   AssociatedScene: null
+                ThreadCount: -1
+                Enabled: true
+                ParallelUpdate: true
+                Deterministic: false
+                FixedTimeStepSeconds: 0.0166666
+                TimeScale: 1.0
+                MaximumTimeSpanToProcess: 0:00:00:00.2500000
+                DropPostponedTicks: false
+                UsePerBodyAttributes: true
+                PoseGravity: {X: 0.0, Y: -9.8, Z: 0.0}
+                PoseLinearDamping: 0.05
+                PoseAngularDamping: 0.05
+                SolverIteration: 8
+                SolverSubStep: 1
+                SoftStartDuration: 0:00:00:01.0000000
+                SoftStartSubstepFactor: 4
 SplashScreenTexture: null
 SplashScreenColor: {R: 0, G: 0, B: 0, A: 255}
