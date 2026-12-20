@@ -1,5 +1,4 @@
-﻿using System;
-using Stride.Engine;
+﻿using Stride.Engine;
 using Stride.Rendering.Lights;
 
 namespace Terracota;

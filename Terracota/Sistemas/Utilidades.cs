@@ -1,8 +1,6 @@
-﻿using System;
-using System.Linq;
-using Stride.Core.Mathematics;
-using Stride.Engine;
+﻿using Stride.Engine;
 using Stride.Graphics;
+using Stride.Core.Mathematics;
 using Stride.Rendering.Sprites;
 using Stride.UI;
 using Stride.UI.Controls;

@@ -1,6 +1,4 @@
-﻿using System.Collections.Generic;
-
-namespace Terracota;
+﻿namespace Terracota;
 
 using static Constantes;
 

@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using Stride.Engine;
+﻿using Stride.Engine;
 using Stride.UI.Controls;
 using Stride.UI;
 

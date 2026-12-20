@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using Stride.Engine;
+﻿using Stride.Engine;
 using Stride.Animations;
 using Stride.Core.Mathematics;
 using Stride.UI.Panels;

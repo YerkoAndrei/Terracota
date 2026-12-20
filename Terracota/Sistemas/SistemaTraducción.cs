@@ -1,8 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Text.Json;
-using System.Linq;
-using System.Collections.Generic;
+﻿using System.Text.Json;
 using Stride.Engine;
 using Stride.Graphics;
 using Stride.Core.Serialization;

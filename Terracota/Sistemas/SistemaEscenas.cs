@@ -1,7 +1,6 @@
-﻿using System.Threading.Tasks;
+﻿using Stride.Engine;
 using Stride.Core.Mathematics;
 using Stride.Core.Serialization;
-using Stride.Engine;
 using Stride.Rendering.Compositing;
 using Stride.UI;
 using Stride.UI.Controls;

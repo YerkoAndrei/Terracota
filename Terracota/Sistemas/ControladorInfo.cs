@@ -1,5 +1,4 @@
-﻿using System.Threading.Tasks;
-using Stride.Engine;
+﻿using Stride.Engine;
 using Stride.UI;
 using Stride.UI.Controls;
 

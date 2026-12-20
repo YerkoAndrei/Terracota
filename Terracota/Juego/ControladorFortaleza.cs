@@ -1,6 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using Stride.Engine;
 using Stride.Core.Mathematics;
-using Stride.Engine;
 
 namespace Terracota;
 

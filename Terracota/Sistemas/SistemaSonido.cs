@@ -1,5 +1,4 @@
 ﻿using System.Globalization;
-using System.Threading.Tasks;
 using Stride.Engine;
 using Stride.Audio;
 using Stride.Core.Mathematics;
