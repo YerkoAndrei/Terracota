@@ -34,6 +34,12 @@ public static class Utilidades
     // Títulos          40
     // Grande           60
 
+    // Físicas
+    // Layer 0          Entorno estático
+    // Layer 1          Bolas y metralla
+    // Layer 2          Cajas y estatuas
+    // Layer 3          Activadores
+
     public static float RangoAleatorio(float min, float max)
     {
         var aleatorio = new Random();

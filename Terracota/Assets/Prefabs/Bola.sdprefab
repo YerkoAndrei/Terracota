@@ -39,8 +39,9 @@ Hierarchy:
                         SpringDampingRatio: 3.0
                         FrictionCoefficient: 0.8
                         MaximumRecoveryVelocity: 1000.0
+                        CollisionLayer: Layer1
                         CollisionGroup: {}
-                        ContactEventHandler: null
+                        ContactEventHandler: !Terracota.ControladorBola,Terracota.Proyecto ref!! 0f644a76-9e6e-4729-85fc-6ff7154f98d3
                         Kinematic: false
                         Gravity: true
                         ContinuousDetectionMode: Discrete
