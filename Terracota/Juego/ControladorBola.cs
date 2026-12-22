@@ -146,7 +146,7 @@ public class ControladorBola : StartupScript, IContactHandler
 
             Entity.Transform.Scale = Vector3.Lerp(inicial, Vector3.Zero, tiempo);
             tiempoLerp += (float)Game.UpdateTime.WarpElapsed.TotalSeconds;
-            await Task.Delay(1);
+            await Task.Delay(4);
         }
 
         // Fin

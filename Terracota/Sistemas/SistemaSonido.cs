@@ -140,7 +140,8 @@ public class SistemaSonido : StartupScript
             tiempoLerp += (float)instancia.Game.UpdateTime.WarpElapsed.TotalSeconds;
 
             // Task.Delay se muestra con lag visual, pero en sonido no se nota
-            await Task.Delay(1);
+            // 4.17ms = 240fps
+            await Task.Delay(4);
         }
 
         // Fin
@@ -163,7 +164,8 @@ public class SistemaSonido : StartupScript
             tiempoLerp += (float)instancia.Game.UpdateTime.WarpElapsed.TotalSeconds;
 
             // Task.Delay se muestra con lag visual, pero en sonido no se nota
-            await Task.Delay(1);
+            // 4.17ms = 240fps
+            await Task.Delay(4);
 
             if (instancia.cambiandoMúsica)
             {
