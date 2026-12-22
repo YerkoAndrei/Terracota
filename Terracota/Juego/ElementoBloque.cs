@@ -19,7 +19,6 @@ public class ElementoBloque : StartupScript
     public override void Start()
     {
         cuerpo.Awake = false;
-
         elementoSonido = Entity.Get<ElementoSonido>();
     }
 
