@@ -11,18 +11,16 @@ public class ElementoBloque : StartupScript
     public TipoBloque tipoBloque;
     public BodyComponent cuerpo;
 
-    // Posición hijo
-    private Vector3 posiciónCuerpo;
+    // Posicionamiento
     private string código;
 
     private ElementoSonido elementoSonido;
 
     public override void Start()
     {
-        elementoSonido = Entity.Get<ElementoSonido>();
-        posiciónCuerpo = cuerpo.Entity.Transform.Position;
-        cuerpo.Kinematic = true;
         cuerpo.Awake = false;
+
+        elementoSonido = Entity.Get<ElementoSonido>();
     }
 
     public void CrearCódigo(string _código)
@@ -37,9 +35,7 @@ public class ElementoBloque : StartupScript
 
     public void Activar()
     {
-        cuerpo.Entity.Transform.Position = posiciónCuerpo;
         cuerpo.Awake = true;
-        cuerpo.Kinematic = false;
     }
 
     public void Posicionar(Vector3 posición, Quaternion rotación)

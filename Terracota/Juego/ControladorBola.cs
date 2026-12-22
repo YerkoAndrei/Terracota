@@ -11,7 +11,7 @@ using static Constantes;
 
 public class ControladorBola : StartupScript, IContactHandler
 {
-    public bool NoContactResponse => true;
+    public bool NoContactResponse => false;
 
     public TipoProyectil tipoProyectil;
     public TipoJugador tipoJugador;
@@ -46,10 +46,6 @@ public class ControladorBola : StartupScript, IContactHandler
     void IContactHandler.OnStartedTouching<TManifold>(Contacts<TManifold> contactos)
     {
         if (!activo)
-            return;
-
-        // Metralla con metralla no cuenta como colisión
-        if (contactos.Other.CollisionLayer == CollisionLayer.Layer0)
             return;
 
         colisiones++;

@@ -11,7 +11,7 @@ using static Constantes;
 
 public class ElementoSonido : StartupScript, IContactHandler
 {
-    public bool NoContactResponse => true;
+    public bool NoContactResponse => false;
 
     private BodyComponent cuerpo;
     private SoundInstance instanciaSonido;

@@ -22,28 +22,33 @@ Hierarchy:
                         Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
                             Colliders:
                                 d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 350.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
                                 dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
                                 22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
+                                a837fc09bdef45b68f48112ee3040e97: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 2.0, Z: 0.55}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.25
                         SpringFrequency: 20.0
-                        SpringDampingRatio: 2.0
+                        SpringDampingRatio: 0.0
                         FrictionCoefficient: 1.0
                         MaximumRecoveryVelocity: 1000.0
                         CollisionLayer: Layer2
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: true
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -69,7 +74,7 @@ Hierarchy:
                         jugador: nada
                         cuerpo: ref!! 7113a22d-3a1f-4e81-8d23-f961235b6b94
                         cabeza: ref!! ae456e77-213c-4da9-b014-fba254601dd5
-                        lanza: ref!! 16893447-eace-46b7-95df-665c5c806dd1
+                        lanza: null
                     65e0ce82b10ff7a08a25a37be73a73db: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 2b0443ad-032d-44e2-bbcd-5f8efa41c8db
         -   Entity:
@@ -129,7 +134,7 @@ Hierarchy:
                         CollisionLayer: Layer3
                         CollisionGroup: {}
                         ContactEventHandler: !Terracota.ControladorEstatua,Terracota.Proyecto ref!! 8ab78da9-2549-4bff-b839-51f30fe09677
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: false
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -144,41 +149,8 @@ Hierarchy:
                         Position: {X: 0.0, Y: 0.0, Z: 0.55}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children:
-                            c1894bf175510506ca6a6e6c5eaa16f6: ref!! aee247a5-2a13-4f06-9019-a06d3efff9b6
+                        Children: {}
                     8bb144e93510cbf705d04c9148ca913f: !ModelComponent
                         Id: 138de63e-086a-40e2-83bd-a49a7da1f25b
                         Model: c1f7846d-3009-478f-b27b-3d5119eb20e1:Modelos/Estatua/Lanza
                         Materials: {}
-        -   Entity:
-                Id: f7806c36-9b87-48a7-b4f6-d614ce7c93ab
-                Name: Lanza
-                Components:
-                    aae717941d47dadafb07fc74e51b757a: !TransformComponent
-                        Id: aee247a5-2a13-4f06-9019-a06d3efff9b6
-                        Position: {X: -8.0910235E-07, Y: 2.8, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children: {}
-                    39bf6e7e1dd999f380cd916c59150b36: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
-                        Id: 16893447-eace-46b7-95df-665c5c806dd1
-                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
-                            Colliders:
-                                58ffc8121bcb1a08cccd3d9b924014dd: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
-                                    Mass: 1.0
-                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Radius: 0.2
-                        SpringFrequency: 10.0
-                        SpringDampingRatio: 1.0
-                        FrictionCoefficient: 0.0
-                        MaximumRecoveryVelocity: 1000.0
-                        CollisionLayer: Layer2
-                        CollisionGroup: {}
-                        ContactEventHandler: null
-                        Kinematic: false
-                        Gravity: true
-                        ContinuousDetectionMode: Discrete
-                        InterpolationMode: None
-                        SleepThreshold: 0.01
-                        MinimumTimestepCountUnderThreshold: 32

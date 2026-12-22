@@ -14,7 +14,6 @@ public class ControladorEstatua : StartupScript, IContactHandler
     public TipoJugador jugador;
     public BodyComponent cuerpo;
     public BodyComponent cabeza;
-    public BodyComponent lanza;
 
     private IPartida iPartida;
     private bool activo;
@@ -31,11 +30,15 @@ public class ControladorEstatua : StartupScript, IContactHandler
                 break;
             }
         }
+
+        // Necesario para posicionamiento
+        cabeza.Awake = false;
     }
 
     public void Iniciar()
     {
         activo = true;
+        cabeza.Awake = true;
     }
 
     void IContactHandler.OnStartedTouching<TManifold>(Contacts<TManifold> contactos)
@@ -49,13 +52,13 @@ public class ControladorEstatua : StartupScript, IContactHandler
     private void DesactivarEstatua()
     {
         cuerpo.SpringFrequency = 0;
-        lanza.SpringFrequency = 0;
 
-        // Cambia masa de colliders
+        // Cambia masa de collider
         if (cuerpo.Collider is CompoundCollider compuesto)
-            compuesto.Colliders[0].Mass = 0;
+            compuesto.Colliders[0].Mass = 1000;
 
         activo = false;
+        cabeza.Awake = false;
         iPartida.DesactivarEstatua(jugador);
     }
 }
