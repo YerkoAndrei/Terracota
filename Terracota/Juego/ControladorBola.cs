@@ -52,7 +52,7 @@ public class ControladorBola : StartupScript, IContactHandler
         MostrarEfectos();
 
         // Solo suena cuando colisiona con estáticos
-        if (contactos.EventSource.Entity.Get<ElementoSonido>() == null && contactos.Other.Entity.Get<ElementoSonido>() == null)
+        if (contactos.Other.CollisionLayer == CollisionLayer.Layer0)
         {
             fuerzaSonido = ObtenerMayorFuerzaLinearNormalizada();
             SistemaSonido.SonarBola(fuerzaSonido);
@@ -77,8 +77,8 @@ public class ControladorBola : StartupScript, IContactHandler
         Entity.Transform.RotationEulerXYZ = rotación;
         Entity.Transform.Scale = escalaInicial;
 
-        cuerpo.Awake = true;
         cuerpo.Kinematic = false;
+        cuerpo.Awake = true;
 
         if (cuerpo.Collider is CompoundCollider compuesto)
             compuesto.Colliders[0].Mass = masaInicial + aleatorio;
@@ -203,8 +203,8 @@ public class ControladorBola : StartupScript, IContactHandler
 
         // Anfitrión obtiene físicas
         // Huésped actualiza sin física
-        return new float[]
-        {
+        return
+        [
             sonido,
             cuerpo.Entity.Transform.Position.X,
             cuerpo.Entity.Transform.Position.Y,
@@ -216,6 +216,6 @@ public class ControladorBola : StartupScript, IContactHandler
             cuerpo.Entity.Transform.Scale.X,
             cuerpo.Entity.Transform.Scale.Y,
             cuerpo.Entity.Transform.Scale.Z
-        };
+        ];
     }
 }

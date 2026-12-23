@@ -60,7 +60,7 @@ public class InterfazJuego : SyncScript
 
     public override void Start()
     {
-        var controlador = Entity.Scene.Entities.FirstOrDefault(e => e.Name == "ControladorPartida");
+        var controlador = Entity.Scene.Entities.FirstOrDefault(o => o.Name == "ControladorPartida");
         foreach (var componente in controlador.Components)
         {
             if (componente is IPartida)

@@ -57,8 +57,8 @@ public class ElementoBloque : StartupScript
     {
         // Anfitrión obtiene físicas
         // Huésped actualiza sin física
-        return new float[]
-        {
+        return
+        [
             elementoSonido.ObtenerFuerzaSonido(),
             cuerpo.Entity.Transform.Position.X,
             cuerpo.Entity.Transform.Position.Y,
@@ -70,6 +70,6 @@ public class ElementoBloque : StartupScript
             cuerpo.Entity.Transform.Scale.X,
             cuerpo.Entity.Transform.Scale.Y,
             cuerpo.Entity.Transform.Scale.Z
-        };
+        ];
     }
 }
