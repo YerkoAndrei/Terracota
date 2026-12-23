@@ -22,20 +22,10 @@ Hierarchy:
                         Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
                             Colliders:
                                 d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 350.0
+                                    Mass: 400.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
-                                dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 25.0
-                                    PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
-                                22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 25.0
-                                    PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
                                 a837fc09bdef45b68f48112ee3040e97: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
                                     Mass: 1.0
                                     PositionLocal: {X: 0.0, Y: 2.0, Z: 0.55}
@@ -74,7 +64,6 @@ Hierarchy:
                         jugador: nada
                         cuerpo: ref!! 7113a22d-3a1f-4e81-8d23-f961235b6b94
                         cabeza: ref!! ae456e77-213c-4da9-b014-fba254601dd5
-                        lanza: null
                     65e0ce82b10ff7a08a25a37be73a73db: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: 2b0443ad-032d-44e2-bbcd-5f8efa41c8db
         -   Entity:
@@ -100,7 +89,7 @@ Hierarchy:
                 Components:
                     9ec59b0d37e9cb5593d325e653ddb6cf: !TransformComponent
                         Id: 196590ff-6519-45a0-a870-61a0050c0973
-                        Position: {X: 0.0, Y: 1.55, Z: -0.02}
+                        Position: {X: 0.0, Y: 1.55, Z: 0.0}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}

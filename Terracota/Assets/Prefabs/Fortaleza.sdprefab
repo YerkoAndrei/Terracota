@@ -396,20 +396,10 @@ Hierarchy:
                         Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
                             Colliders:
                                 d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 350.0
+                                    Mass: 400.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
-                                dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 25.0
-                                    PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
-                                22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 25.0
-                                    PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
                                 a837fc09bdef45b68f48112ee3040e97: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
                                     Mass: 1.0
                                     PositionLocal: {X: 0.0, Y: 2.0, Z: 0.55}
@@ -715,7 +705,7 @@ Hierarchy:
                 Components:
                     9ec59b0d37e9cb5593d325e653ddb6cf: !TransformComponent
                         Id: 05292c79-fb3a-474a-b089-e6b8cde4bc34
-                        Position: {X: 0.0, Y: 1.55, Z: -0.02}
+                        Position: {X: 0.0, Y: 1.55, Z: 0.0}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
@@ -867,7 +857,6 @@ Hierarchy:
                         jugador: nada
                         cuerpo: ref!! 1cdc3c6a-d7ef-40ef-b736-900de3ed3c81
                         cabeza: ref!! ea3276f5-56eb-4a5c-9b31-3367cfda781e
-                        lanza: null
                     65e0ce82b10ff7a08a25a37be73a73db: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: a6d0128c-2afe-4d8f-bf1b-017affb28366
             Base:
@@ -880,7 +869,7 @@ Hierarchy:
                 Components:
                     9ec59b0d37e9cb5593d325e653ddb6cf: !TransformComponent
                         Id: e4318e2a-1dba-4299-93c2-0267f8d64506
-                        Position: {X: 0.0, Y: 1.55, Z: -0.02}
+                        Position: {X: 0.0, Y: 1.55, Z: 0.0}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
@@ -1329,20 +1318,10 @@ Hierarchy:
                         Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
                             Colliders:
                                 d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 350.0
+                                    Mass: 400.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
-                                dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 25.0
-                                    PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
-                                22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 25.0
-                                    PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
                                 a837fc09bdef45b68f48112ee3040e97: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
                                     Mass: 1.0
                                     PositionLocal: {X: 0.0, Y: 2.0, Z: 0.55}
@@ -1422,7 +1401,6 @@ Hierarchy:
                         jugador: nada
                         cuerpo: ref!! a6e26ef6-896e-426c-96b3-eef8faed01a3
                         cabeza: ref!! 5fe54e58-d569-4482-9b2d-62d5d6c41507
-                        lanza: null
                     65e0ce82b10ff7a08a25a37be73a73db: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: fb80cd42-85b1-404e-9111-d06dfcc10d63
             Base:
@@ -1463,20 +1441,10 @@ Hierarchy:
                         Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
                             Colliders:
                                 d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 350.0
+                                    Mass: 400.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
-                                dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 25.0
-                                    PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
-                                22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 25.0
-                                    PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
                                 a837fc09bdef45b68f48112ee3040e97: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
                                     Mass: 1.0
                                     PositionLocal: {X: 0.0, Y: 2.0, Z: 0.55}
@@ -1557,7 +1525,6 @@ Hierarchy:
                         jugador: nada
                         cuerpo: ref!! 9838c149-ce9d-4eb3-b5b8-aa8ddfda5211
                         cabeza: ref!! 18b9cd12-cef4-44cd-b104-4c3456eef392
-                        lanza: null
                     65e0ce82b10ff7a08a25a37be73a73db: !Terracota.ElementoSonido,Terracota.Proyecto
                         Id: dde7d11d-1671-4c7e-8fe6-bc0adb47a496
             Base:
@@ -1758,7 +1725,7 @@ Hierarchy:
                 Components:
                     9ec59b0d37e9cb5593d325e653ddb6cf: !TransformComponent
                         Id: b2a19e4b-ef9c-40bd-a524-3d51496296ae
-                        Position: {X: 0.0, Y: 1.55, Z: -0.02}
+                        Position: {X: 0.0, Y: 1.55, Z: 0.0}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
                         Children: {}
