@@ -1,6 +1,6 @@
 ﻿using Stride.Core.Mathematics;
 using Stride.Engine;
-using Stride.Physics;
+using Stride.BepuPhysics;
 using Stride.Graphics;
 using Stride.Input;
 
@@ -21,9 +21,8 @@ public class ControladorCreación : SyncScript
     public List<ElementoCreación> largos = new List<ElementoCreación> { };
 
     private ElementoCreación bloqueActual;
-    private bool moviendoCámara;
-    private Texture backBuffer;
     private Viewport viewport;
+    private bool moviendoCámara;
 
     private List<string> bloquesListos;
     private List<ElementoCreación> bloques;
@@ -33,7 +32,7 @@ public class ControladorCreación : SyncScript
 
     public override void Start()
     {
-        backBuffer = GraphicsDevice.Presenter.BackBuffer;
+        var backBuffer = GraphicsDevice.Presenter.BackBuffer;
         viewport = new Viewport(0, 0, backBuffer.Width, backBuffer.Height);
 
         bloquesListos = new List<string>();
@@ -60,12 +59,7 @@ public class ControladorCreación : SyncScript
         if (bloqueActual == null)
             return;
 
-        var resultado = ObtienePosiciónCursor();
-        if (resultado.Succeeded)
-        {
-            sensor.ActualizarPosición(resultado.Point);
-            bloqueActual.ActualizarPosición(resultado.Point, sensor.ObtenerAltura(bloqueActual.Entity));
-        }
+        ObtienePosiciónCursor();
 
         // Rotación
         if (Input.IsMouseButtonPressed(MouseButton.Right))
@@ -85,13 +79,16 @@ public class ControladorCreación : SyncScript
         }
     }
 
-    public HitResult ObtienePosiciónCursor()
+    public void ObtienePosiciónCursor()
     {
         var posiciónInicio = viewport.Unproject(new Vector3(Input.AbsoluteMousePosition, 0.0f), cámara.ProjectionMatrix, cámara.ViewMatrix, Matrix.Identity);
-        var pocisiónLejos = viewport.Unproject(new Vector3(Input.AbsoluteMousePosition, 1.0f), cámara.ProjectionMatrix, cámara.ViewMatrix, Matrix.Identity);
+        var posiciónLejos = viewport.Unproject(new Vector3(Input.AbsoluteMousePosition, 1.0f), cámara.ProjectionMatrix, cámara.ViewMatrix, Matrix.Identity);
 
-        var resultado = this.GetSimulation().Raycast(posiciónInicio, pocisiónLejos, CollisionFilterGroups.StaticFilter, CollisionFilterGroupFlags.StaticFilter);
-        return resultado;
+        if (Entity.GetSimulation().RayCast(posiciónInicio, posiciónLejos, 40, out HitInfo info, CollisionMask.Layer0))
+        {
+            sensor.ActualizarPosición(info.Point);
+            bloqueActual.ActualizarPosición(info.Point, sensor.ObtenerAltura(bloqueActual.Entity));
+        }
     }
 
     public bool BuscarBloque()
@@ -99,17 +96,19 @@ public class ControladorCreación : SyncScript
         var posiciónInicio = viewport.Unproject(new Vector3(Input.AbsoluteMousePosition, 0.0f), cámara.ProjectionMatrix, cámara.ViewMatrix, Matrix.Identity);
         var pocisiónLejos = viewport.Unproject(new Vector3(Input.AbsoluteMousePosition, 1.0f), cámara.ProjectionMatrix, cámara.ViewMatrix, Matrix.Identity);
 
-        var resultado = this.GetSimulation().Raycast(posiciónInicio, pocisiónLejos, CollisionFilterGroups.KinematicFilter, CollisionFilterGroupFlags.DefaultFilter, true);
-        if (resultado.Succeeded && bloqueActual == null &&
-            resultado.Collider.Entity.GetParent() != null && resultado.Collider.Entity.GetParent().Get<ElementoCreación>() != null)
+        if (bloqueActual == null &&
+            Entity.GetSimulation().RayCast(posiciónInicio, pocisiónLejos, 40, out HitInfo info, CollisionMask.Layer4) &&
+            info.Collidable.Entity.GetParent() != null &&
+            info.Collidable.Entity.GetParent().Get<ElementoCreación>() != null)
         {
-            var tipoBloque = resultado.Collider.Entity.GetParent().Get<ElementoCreación>().tipoBloque;
-            var númeroStr = resultado.Collider.Entity.GetParent().Name;
+            var tipoBloque = info.Collidable.Entity.GetParent().Get<ElementoCreación>().tipoBloque;
+            var númeroStr = info.Collidable.Entity.GetParent().Name;
             int número = int.Parse(númeroStr[^1].ToString());
 
             ActualizarBloqueActual(tipoBloque, número);
             return true;
         }
+
         return false;
     }
 

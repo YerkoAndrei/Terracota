@@ -139,7 +139,7 @@ Hierarchy:
                         Children:
                             8b06b5cdb081779064882c7ae991fe6e: ref!! 78245788-e879-477f-ad04-8ce1b95efeb8
                             5de0236c8c887a75fff772492bd1d350: ref!! 5fe0d6eb-fd7d-4484-aad4-7d8e12299d77
-                            d22f48e1c3b8bf2a1e04183b56083dfb: ref!! a5af25a0-5410-4698-8f3e-c62bf08923de
+                            5fa37fc35ac70d2928caeed6f66887fa: ref!! a5af25a0-5410-4698-8f3e-c62bf08923de
                     7a5f50469dba2410003a19eaa31dfe3d: !ModelComponent
                         Id: 6e804210-46ec-4892-bf60-b9b40899d705
                         Model: 4504bc3d-56bd-4752-af76-a6fb0f75b742:Modelos/Estatua/Estatua
@@ -255,7 +255,7 @@ Hierarchy:
                         Children:
                             8b06b5cdb081779064882c7ae991fe6e: ref!! 363cef78-04b1-4684-af34-619e26273b42
                             5de0236c8c887a75fff772492bd1d350: ref!! e5dac79a-cb22-4d12-972c-3a755a5d9e88
-                            d22f48e1c3b8bf2a1e04183b56083dfb: ref!! 344e5e06-092f-4c3d-8bf7-749d7f6541d5
+                            1544f4c6f516eb5bcabc09f45eb377fa: ref!! 344e5e06-092f-4c3d-8bf7-749d7f6541d5
                     7a5f50469dba2410003a19eaa31dfe3d: !ModelComponent
                         Id: b8e26b31-b202-4fa9-816c-e6691bceb578
                         Model: 4504bc3d-56bd-4752-af76-a6fb0f75b742:Modelos/Estatua/Estatua
@@ -630,28 +630,33 @@ Hierarchy:
                         Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
                             Colliders:
                                 d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 350.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
                                 dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
                                 22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
+                                a837fc09bdef45b68f48112ee3040e97: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 2.0, Z: 0.55}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.25
                         SpringFrequency: 20.0
-                        SpringDampingRatio: 2.0
+                        SpringDampingRatio: 0.0
                         FrictionCoefficient: 1.0
                         MaximumRecoveryVelocity: 1000.0
                         CollisionLayer: Layer2
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: true
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -735,42 +740,6 @@ Hierarchy:
                 BasePartAsset: b806143a-ed3a-43b0-8f42-a59bd9b9b122:Prefabs/Paisaje
                 BasePartId: d2c02281-c1c6-4ade-b219-d6b789d48478
                 InstanceId: ff1f1db4-1c9c-4cb1-a79f-d45eeac65492
-        -   Entity:
-                Id: 1b9538b7-ae89-4d89-80cd-dfd8fe12b114
-                Name: Lanza
-                Components:
-                    aae717941d47dadafb07fc74e51b757a: !TransformComponent
-                        Id: c14244fa-2d49-4893-b844-7b6d097668ae
-                        Position: {X: -8.0910235E-07, Y: 2.8, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children: {}
-                    39bf6e7e1dd999f380cd916c59150b36: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
-                        Id: 91317ed5-f3df-4519-8611-cc590b99d8a4
-                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
-                            Colliders:
-                                58ffc8121bcb1a08cccd3d9b924014dd: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
-                                    Mass: 1.0
-                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Radius: 0.2
-                        SpringFrequency: 10.0
-                        SpringDampingRatio: 1.0
-                        FrictionCoefficient: 0.0
-                        MaximumRecoveryVelocity: 1000.0
-                        CollisionLayer: Layer2
-                        CollisionGroup: {}
-                        ContactEventHandler: null
-                        Kinematic: false
-                        Gravity: true
-                        ContinuousDetectionMode: Discrete
-                        InterpolationMode: None
-                        SleepThreshold: 0.01
-                        MinimumTimestepCountUnderThreshold: 32
-            Base:
-                BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
-                BasePartId: f7806c36-9b87-48a7-b4f6-d614ce7c93ab
-                InstanceId: 0b77de18-b5b0-46a5-a7ad-e7ec37e4047c
         -   Entity:
                 Id: 1be699b1-8386-4579-b0aa-105eb37715da
                 Name: Bandera
@@ -930,7 +899,7 @@ Hierarchy:
                         CollisionLayer: Layer3
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: false
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -1330,28 +1299,33 @@ Hierarchy:
                         Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
                             Colliders:
                                 d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 350.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
                                 dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
                                 22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
+                                a837fc09bdef45b68f48112ee3040e97: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 2.0, Z: 0.55}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.25
                         SpringFrequency: 20.0
-                        SpringDampingRatio: 2.0
+                        SpringDampingRatio: 0.0
                         FrictionCoefficient: 1.0
                         MaximumRecoveryVelocity: 1000.0
                         CollisionLayer: Layer2
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: true
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -1380,42 +1354,6 @@ Hierarchy:
                 BasePartAsset: b806143a-ed3a-43b0-8f42-a59bd9b9b122:Prefabs/Paisaje
                 BasePartId: ca899c6c-6e9d-4e20-83dd-ecc074a28440
                 InstanceId: ff1f1db4-1c9c-4cb1-a79f-d45eeac65492
-        -   Entity:
-                Id: 379536c6-1450-48ce-a1ad-63d24533e0c9
-                Name: Lanza
-                Components:
-                    aae717941d47dadafb07fc74e51b757a: !TransformComponent
-                        Id: 8c560e69-eb8c-49a8-b4f1-bdbeb257edb3
-                        Position: {X: -8.0910235E-07, Y: 2.8, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children: {}
-                    39bf6e7e1dd999f380cd916c59150b36: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
-                        Id: bf1dae42-7146-4d12-8b12-0c50ca52dd09
-                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
-                            Colliders:
-                                58ffc8121bcb1a08cccd3d9b924014dd: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
-                                    Mass: 1.0
-                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Radius: 0.2
-                        SpringFrequency: 10.0
-                        SpringDampingRatio: 1.0
-                        FrictionCoefficient: 0.0
-                        MaximumRecoveryVelocity: 1000.0
-                        CollisionLayer: Layer2
-                        CollisionGroup: {}
-                        ContactEventHandler: null
-                        Kinematic: false
-                        Gravity: true
-                        ContinuousDetectionMode: Discrete
-                        InterpolationMode: None
-                        SleepThreshold: 0.01
-                        MinimumTimestepCountUnderThreshold: 32
-            Base:
-                BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
-                BasePartId: f7806c36-9b87-48a7-b4f6-d614ce7c93ab
-                InstanceId: 79b0af84-e81b-4e79-8401-92825136ca20
         -   Folder: null
             Entity:
                 Id: 379c5055-6af1-4541-872f-4b7a8e00be02
@@ -1511,42 +1449,6 @@ Hierarchy:
                 BasePartAsset: b806143a-ed3a-43b0-8f42-a59bd9b9b122:Prefabs/Paisaje
                 BasePartId: 442efdc2-3827-47cc-97cd-977082b9242f
                 InstanceId: ff1f1db4-1c9c-4cb1-a79f-d45eeac65492
-        -   Entity:
-                Id: 3b997314-2512-4609-adec-252b4372ef68
-                Name: Lanza
-                Components:
-                    aae717941d47dadafb07fc74e51b757a: !TransformComponent
-                        Id: 85fa7fe6-0636-474e-b41a-5f1dca0bbc88
-                        Position: {X: -8.0910235E-07, Y: 2.8, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children: {}
-                    39bf6e7e1dd999f380cd916c59150b36: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
-                        Id: 2d8f3cc5-786a-44e0-96a8-b98afae8d5b3
-                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
-                            Colliders:
-                                58ffc8121bcb1a08cccd3d9b924014dd: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
-                                    Mass: 1.0
-                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Radius: 0.2
-                        SpringFrequency: 10.0
-                        SpringDampingRatio: 1.0
-                        FrictionCoefficient: 0.0
-                        MaximumRecoveryVelocity: 1000.0
-                        CollisionLayer: Layer2
-                        CollisionGroup: {}
-                        ContactEventHandler: null
-                        Kinematic: false
-                        Gravity: true
-                        ContinuousDetectionMode: Discrete
-                        InterpolationMode: None
-                        SleepThreshold: 0.01
-                        MinimumTimestepCountUnderThreshold: 32
-            Base:
-                BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
-                BasePartId: f7806c36-9b87-48a7-b4f6-d614ce7c93ab
-                InstanceId: 05c0ea07-c5d5-4f8f-8814-a9646c04d2a9
         -   Folder: null
             Entity:
                 Id: 3bea475a-a800-4690-8f04-e89059ca1b66
@@ -2059,28 +1961,33 @@ Hierarchy:
                         Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
                             Colliders:
                                 d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 350.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
                                 dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
                                 22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
+                                a837fc09bdef45b68f48112ee3040e97: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 2.0, Z: 0.55}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.25
                         SpringFrequency: 20.0
-                        SpringDampingRatio: 2.0
+                        SpringDampingRatio: 0.0
                         FrictionCoefficient: 1.0
                         MaximumRecoveryVelocity: 1000.0
                         CollisionLayer: Layer2
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: true
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -2188,7 +2095,7 @@ Hierarchy:
                             Mass: 1.0
                             Closed: true
                         SpringFrequency: 10.0
-                        SpringDampingRatio: 1.0
+                        SpringDampingRatio: 0.0
                         FrictionCoefficient: 1.0
                         MaximumRecoveryVelocity: 1000.0
                         CollisionGroup: {}
@@ -2206,8 +2113,7 @@ Hierarchy:
                         Position: {X: 0.0, Y: 0.0, Z: 0.55}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children:
-                            c1894bf175510506ca6a6e6c5eaa16f6: ref!! 2f942a50-0258-453b-84fc-92d85743ed9f
+                        Children: {}
                     8bb144e93510cbf705d04c9148ca913f: !ModelComponent
                         Id: 466303ab-3b2a-405a-a9ba-12aedb4eadeb
                         Model: c1f7846d-3009-478f-b27b-3d5119eb20e1:Modelos/Estatua/Lanza
@@ -2695,7 +2601,7 @@ Hierarchy:
                         Children:
                             8b06b5cdb081779064882c7ae991fe6e: ref!! 12dbeb25-f45d-400c-81bc-1fc9adac9cec
                             5de0236c8c887a75fff772492bd1d350: ref!! 9b33ff57-bcc6-437f-ac8d-5db88948322a
-                            d22f48e1c3b8bf2a1e04183b56083dfb: ref!! 3c7e58f9-0f56-426a-b5f5-17de0a812bd8
+                            88a5bfd361f5ea5069c771e6a9be545c: ref!! 3c7e58f9-0f56-426a-b5f5-17de0a812bd8
                     7a5f50469dba2410003a19eaa31dfe3d: !ModelComponent
                         Id: e33244b8-41aa-49df-be57-841d8ae17762
                         Model: 4504bc3d-56bd-4752-af76-a6fb0f75b742:Modelos/Estatua/Estatua
@@ -2838,42 +2744,6 @@ Hierarchy:
                 BasePartId: 026b067a-ad5e-4dc7-99e4-e4779d7a94c2
                 InstanceId: ff1f1db4-1c9c-4cb1-a79f-d45eeac65492
         -   Entity:
-                Id: 6ff05b02-1276-40ec-986b-4c87f27ac79e
-                Name: Lanza
-                Components:
-                    aae717941d47dadafb07fc74e51b757a: !TransformComponent
-                        Id: 847ad354-6f75-4821-9edf-312f16e21ba9
-                        Position: {X: -8.0910235E-07, Y: 2.8, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children: {}
-                    39bf6e7e1dd999f380cd916c59150b36: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
-                        Id: 0414ac88-2d1c-46b9-bf1f-12cbc613348c
-                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
-                            Colliders:
-                                58ffc8121bcb1a08cccd3d9b924014dd: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
-                                    Mass: 1.0
-                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Radius: 0.2
-                        SpringFrequency: 10.0
-                        SpringDampingRatio: 1.0
-                        FrictionCoefficient: 0.0
-                        MaximumRecoveryVelocity: 1000.0
-                        CollisionLayer: Layer2
-                        CollisionGroup: {}
-                        ContactEventHandler: null
-                        Kinematic: false
-                        Gravity: true
-                        ContinuousDetectionMode: Discrete
-                        InterpolationMode: None
-                        SleepThreshold: 0.01
-                        MinimumTimestepCountUnderThreshold: 32
-            Base:
-                BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
-                BasePartId: f7806c36-9b87-48a7-b4f6-d614ce7c93ab
-                InstanceId: 8aa1a8f0-aa15-4293-be98-34cbe59e0053
-        -   Entity:
                 Id: 705c637f-ee83-4e1d-8b7d-b44b2b95a7ae
                 Name: Cuerpo (centro gravedad)
                 Components:
@@ -2889,28 +2759,33 @@ Hierarchy:
                         Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
                             Colliders:
                                 d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 350.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
                                 dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
                                 22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
+                                a837fc09bdef45b68f48112ee3040e97: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 2.0, Z: 0.55}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.25
                         SpringFrequency: 20.0
-                        SpringDampingRatio: 2.0
+                        SpringDampingRatio: 0.0
                         FrictionCoefficient: 1.0
                         MaximumRecoveryVelocity: 1000.0
                         CollisionLayer: Layer2
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: true
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -3269,7 +3144,7 @@ Hierarchy:
                         Children:
                             8b06b5cdb081779064882c7ae991fe6e: ref!! 9cb85499-4c64-426f-8c7d-6e1fba7a1920
                             5de0236c8c887a75fff772492bd1d350: ref!! b3d0ed78-23bd-452d-8db0-5b04ea400dfa
-                            d22f48e1c3b8bf2a1e04183b56083dfb: ref!! 2addda9b-de82-4f73-b855-6845bf4bfe95
+                            a3b02b67b95bfa0190e12d753dd1221b: ref!! 2addda9b-de82-4f73-b855-6845bf4bfe95
                     7a5f50469dba2410003a19eaa31dfe3d: !ModelComponent
                         Id: eff814d5-584c-410d-a990-8e090efcb8a9
                         Model: 4504bc3d-56bd-4752-af76-a6fb0f75b742:Modelos/Estatua/Estatua
@@ -3428,28 +3303,33 @@ Hierarchy:
                         Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
                             Colliders:
                                 d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 350.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
                                 dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
                                 22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
+                                a837fc09bdef45b68f48112ee3040e97: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 2.0, Z: 0.55}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.25
                         SpringFrequency: 20.0
-                        SpringDampingRatio: 2.0
+                        SpringDampingRatio: 0.0
                         FrictionCoefficient: 1.0
                         MaximumRecoveryVelocity: 1000.0
                         CollisionLayer: Layer2
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: true
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -3508,7 +3388,7 @@ Hierarchy:
                         Children:
                             8b06b5cdb081779064882c7ae991fe6e: ref!! 08fea011-41bb-4c3f-8d78-89ff082d5632
                             5de0236c8c887a75fff772492bd1d350: ref!! 890fcc03-75c2-4365-bc35-c927c1581fc5
-                            d22f48e1c3b8bf2a1e04183b56083dfb: ref!! d705e6b6-fac4-4370-9649-52ffcb4ae4bd
+                            ec636a6b46998c352b313ef63fda3e62: ref!! d705e6b6-fac4-4370-9649-52ffcb4ae4bd
                     7a5f50469dba2410003a19eaa31dfe3d: !ModelComponent
                         Id: a212dd4d-b989-42ec-bd93-fcded8f09969
                         Model: 4504bc3d-56bd-4752-af76-a6fb0f75b742:Modelos/Estatua/Estatua
@@ -3641,7 +3521,7 @@ Hierarchy:
                         Children:
                             8b06b5cdb081779064882c7ae991fe6e: ref!! 252a7086-06f3-45d3-9c56-def4e539ae21
                             5de0236c8c887a75fff772492bd1d350: ref!! f848937f-c209-4b88-af9e-f9435eee3bad
-                            d22f48e1c3b8bf2a1e04183b56083dfb: ref!! 665e6381-fce2-47b6-9a62-70933e55660d
+                            eb3650a90e9765a6520cce5b264ca447: ref!! 665e6381-fce2-47b6-9a62-70933e55660d
                     7a5f50469dba2410003a19eaa31dfe3d: !ModelComponent
                         Id: ff5795f7-4c23-4731-9486-b66f743ae297
                         Model: 4504bc3d-56bd-4752-af76-a6fb0f75b742:Modelos/Estatua/Estatua
@@ -4045,7 +3925,7 @@ Hierarchy:
                         CollisionLayer: Layer3
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: false
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -4240,42 +4120,6 @@ Hierarchy:
                 BasePartAsset: b806143a-ed3a-43b0-8f42-a59bd9b9b122:Prefabs/Paisaje
                 BasePartId: 7ed6de9f-e40f-4425-888e-b851d3c80762
                 InstanceId: ff1f1db4-1c9c-4cb1-a79f-d45eeac65492
-        -   Entity:
-                Id: 9b68a1d7-d541-4abb-a823-0848835a8456
-                Name: Lanza
-                Components:
-                    aae717941d47dadafb07fc74e51b757a: !TransformComponent
-                        Id: c7d6da16-a496-4add-be58-73da4fa575e8
-                        Position: {X: -8.0910235E-07, Y: 2.8, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children: {}
-                    39bf6e7e1dd999f380cd916c59150b36: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
-                        Id: 28301c0e-158f-49b5-a75b-618c2681e069
-                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
-                            Colliders:
-                                58ffc8121bcb1a08cccd3d9b924014dd: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
-                                    Mass: 1.0
-                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Radius: 0.2
-                        SpringFrequency: 10.0
-                        SpringDampingRatio: 1.0
-                        FrictionCoefficient: 0.0
-                        MaximumRecoveryVelocity: 1000.0
-                        CollisionLayer: Layer2
-                        CollisionGroup: {}
-                        ContactEventHandler: null
-                        Kinematic: false
-                        Gravity: true
-                        ContinuousDetectionMode: Discrete
-                        InterpolationMode: None
-                        SleepThreshold: 0.01
-                        MinimumTimestepCountUnderThreshold: 32
-            Base:
-                BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
-                BasePartId: f7806c36-9b87-48a7-b4f6-d614ce7c93ab
-                InstanceId: 4f92699a-749f-4ade-a6c9-f56862e8366a
         -   Folder: null
             Entity:
                 Id: 9b91bd09-4230-4c67-9ad1-3fe9de908487
@@ -4323,8 +4167,7 @@ Hierarchy:
                         Position: {X: 0.0, Y: 0.0, Z: 0.55}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children:
-                            c1894bf175510506ca6a6e6c5eaa16f6: ref!! c7d6da16-a496-4add-be58-73da4fa575e8
+                        Children: {}
                     8bb144e93510cbf705d04c9148ca913f: !ModelComponent
                         Id: b80c259a-e6c8-47ac-9129-253e26b897e8
                         Model: c1f7846d-3009-478f-b27b-3d5119eb20e1:Modelos/Estatua/Lanza
@@ -4545,28 +4388,33 @@ Hierarchy:
                         Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
                             Colliders:
                                 d258ab410642916490f63d33c5b7acbb: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 350.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 7003bb30-266b-4660-a7bf-4584f30b0099:Modelos/Estatua/ColliderHullEstatua
                                 dd651d2ff5134d3c2b1dc9f67eba3f3b: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: 0.75, Z: -0.02}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: 186b5428-0517-4d08-8f54-1d3ec3975821:Modelos/Estatua/ColliderHullMono
                                 22dea27dee6db432c66eec4c8e63edbd: !Stride.BepuPhysics.Definitions.Colliders.ConvexHullCollider,Stride.BepuPhysics
-                                    Mass: 1.0
+                                    Mass: 25.0
                                     PositionLocal: {X: 0.0, Y: -0.8, Z: 0.55}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Hull: ac9761a0-df89-47e6-924f-3777fa172f2e:Modelos/Estatua/ColliderLanza
+                                a837fc09bdef45b68f48112ee3040e97: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
+                                    Mass: 1.0
+                                    PositionLocal: {X: 0.0, Y: 2.0, Z: 0.55}
+                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
+                                    Radius: 0.25
                         SpringFrequency: 20.0
-                        SpringDampingRatio: 2.0
+                        SpringDampingRatio: 0.0
                         FrictionCoefficient: 1.0
                         MaximumRecoveryVelocity: 1000.0
                         CollisionLayer: Layer2
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: true
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -4715,7 +4563,7 @@ Hierarchy:
                         CollisionLayer: Layer3
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: false
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -4890,8 +4738,7 @@ Hierarchy:
                         Position: {X: 0.0, Y: 0.0, Z: 0.55}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children:
-                            c1894bf175510506ca6a6e6c5eaa16f6: ref!! 85fa7fe6-0636-474e-b41a-5f1dca0bbc88
+                        Children: {}
                     8bb144e93510cbf705d04c9148ca913f: !ModelComponent
                         Id: 3835fb72-beac-4f1c-ae4f-a117d1f70cce
                         Model: c1f7846d-3009-478f-b27b-3d5119eb20e1:Modelos/Estatua/Lanza
@@ -5116,7 +4963,7 @@ Hierarchy:
                             Mass: 1.0
                             Closed: true
                         SpringFrequency: 20.0
-                        SpringDampingRatio: 2.0
+                        SpringDampingRatio: 0.0
                         FrictionCoefficient: 1.0
                         MaximumRecoveryVelocity: 1000.0
                         CollisionGroup: {}
@@ -5325,12 +5172,12 @@ Hierarchy:
                             Colliders:
                                 1c2c002386776dc1cfe4e2cd842b9935: !Stride.BepuPhysics.Definitions.Colliders.CylinderCollider,Stride.BepuPhysics
                                     Mass: 1.0
-                                    PositionLocal: {X: 0.0, Y: 2.0, Z: 0.0}
+                                    PositionLocal: {X: 0.0, Y: 3.0, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Radius: 1.3
-                                    Length: 4.0
+                                    Length: 6.0
                         SpringFrequency: 10.0
-                        SpringDampingRatio: 1.0
+                        SpringDampingRatio: 0.0
                         FrictionCoefficient: 1.0
                         MaximumRecoveryVelocity: 1000.0
                         CollisionGroup: {}
@@ -5513,7 +5360,7 @@ Hierarchy:
                         CollisionLayer: Layer3
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: false
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -5523,42 +5370,6 @@ Hierarchy:
                 BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
                 BasePartId: d9a9e123-b76c-4584-beef-96a502353fcb
                 InstanceId: 0b77de18-b5b0-46a5-a7ad-e7ec37e4047c
-        -   Entity:
-                Id: c44b2886-1c61-47b2-ba56-3b87ff7fe608
-                Name: Lanza
-                Components:
-                    aae717941d47dadafb07fc74e51b757a: !TransformComponent
-                        Id: 2f942a50-0258-453b-84fc-92d85743ed9f
-                        Position: {X: -8.0910235E-07, Y: 2.8, Z: 0.0}
-                        Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                        Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children: {}
-                    39bf6e7e1dd999f380cd916c59150b36: !Stride.BepuPhysics.BodyComponent,Stride.BepuPhysics
-                        Id: 2a1b1aa6-cf67-4f61-a7c6-c2855894c71d
-                        Collider: !Stride.BepuPhysics.Definitions.Colliders.CompoundCollider,Stride.BepuPhysics
-                            Colliders:
-                                58ffc8121bcb1a08cccd3d9b924014dd: !Stride.BepuPhysics.Definitions.Colliders.SphereCollider,Stride.BepuPhysics
-                                    Mass: 1.0
-                                    PositionLocal: {X: 0.0, Y: 0.0, Z: 0.0}
-                                    RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
-                                    Radius: 0.2
-                        SpringFrequency: 10.0
-                        SpringDampingRatio: 1.0
-                        FrictionCoefficient: 0.0
-                        MaximumRecoveryVelocity: 1000.0
-                        CollisionLayer: Layer2
-                        CollisionGroup: {}
-                        ContactEventHandler: null
-                        Kinematic: false
-                        Gravity: true
-                        ContinuousDetectionMode: Discrete
-                        InterpolationMode: None
-                        SleepThreshold: 0.01
-                        MinimumTimestepCountUnderThreshold: 32
-            Base:
-                BasePartAsset: c957f17f-b857-4560-8c7f-74977bd833cf:Prefabs/Estatua
-                BasePartId: f7806c36-9b87-48a7-b4f6-d614ce7c93ab
-                InstanceId: a743d0e6-68a6-49e3-ac93-a91c0bbcd65e
         -   Folder: null
             Entity:
                 Id: c76ebb6d-78b9-42bd-96b6-b5d8e83440a4
@@ -5587,8 +5398,7 @@ Hierarchy:
                         Position: {X: 0.0, Y: 0.0, Z: 0.55}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children:
-                            c1894bf175510506ca6a6e6c5eaa16f6: ref!! 8c560e69-eb8c-49a8-b4f1-bdbeb257edb3
+                        Children: {}
                     8bb144e93510cbf705d04c9148ca913f: !ModelComponent
                         Id: 7712b3a2-8977-4222-872a-ceeae3f19669
                         Model: c1f7846d-3009-478f-b27b-3d5119eb20e1:Modelos/Estatua/Lanza
@@ -5674,12 +5484,12 @@ Hierarchy:
                             Colliders:
                                 1c2c002386776dc1cfe4e2cd842b9935: !Stride.BepuPhysics.Definitions.Colliders.CylinderCollider,Stride.BepuPhysics
                                     Mass: 1.0
-                                    PositionLocal: {X: 0.0, Y: 2.0, Z: 0.0}
+                                    PositionLocal: {X: 0.0, Y: 3.0, Z: 0.0}
                                     RotationLocal: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                                     Radius: 1.3
-                                    Length: 4.0
+                                    Length: 6.0
                         SpringFrequency: 10.0
-                        SpringDampingRatio: 1.0
+                        SpringDampingRatio: 0.0
                         FrictionCoefficient: 1.0
                         MaximumRecoveryVelocity: 1000.0
                         CollisionGroup: {}
@@ -5861,7 +5671,7 @@ Hierarchy:
                         CollisionLayer: Layer3
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: false
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None
@@ -6033,8 +5843,7 @@ Hierarchy:
                         Position: {X: 0.0, Y: 0.0, Z: 0.55}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children:
-                            c1894bf175510506ca6a6e6c5eaa16f6: ref!! 847ad354-6f75-4821-9edf-312f16e21ba9
+                        Children: {}
                     8bb144e93510cbf705d04c9148ca913f: !ModelComponent
                         Id: 006ae9b9-007f-43a0-8a5d-540e84b65f73
                         Model: c1f7846d-3009-478f-b27b-3d5119eb20e1:Modelos/Estatua/Lanza
@@ -6240,8 +6049,7 @@ Hierarchy:
                         Position: {X: 0.0, Y: 0.0, Z: 0.55}
                         Rotation: {X: 0.0, Y: 0.0, Z: 0.0, W: 1.0}
                         Scale: {X: 1.0, Y: 1.0, Z: 1.0}
-                        Children:
-                            c1894bf175510506ca6a6e6c5eaa16f6: ref!! c14244fa-2d49-4893-b844-7b6d097668ae
+                        Children: {}
                     8bb144e93510cbf705d04c9148ca913f: !ModelComponent
                         Id: f972782a-03db-4274-9cae-5f7f5f96c517
                         Model: c1f7846d-3009-478f-b27b-3d5119eb20e1:Modelos/Estatua/Lanza
@@ -6521,7 +6329,7 @@ Hierarchy:
                         CollisionLayer: Layer3
                         CollisionGroup: {}
                         ContactEventHandler: null
-                        Kinematic: true
+                        Kinematic: false
                         Gravity: false
                         ContinuousDetectionMode: Discrete
                         InterpolationMode: None

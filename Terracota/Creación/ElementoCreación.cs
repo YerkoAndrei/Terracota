@@ -1,17 +1,19 @@
 ﻿using Stride.Engine;
-using Stride.Physics;
 using Stride.Rendering;
-using Stride.Core.Collections;
+using Stride.BepuPhysics;
+using Stride.BepuPhysics.Definitions.Contacts;
 using Stride.Core.Mathematics;
 
 namespace Terracota;
 
 using static Constantes;
 
-public class ElementoCreación : StartupScript
+public class ElementoCreación : StartupScript, IContactHandler
 {
+    public bool NoContactResponse => true;
+
     public TipoBloque tipoBloque;
-    public RigidbodyComponent cuerpo;
+    public BodyComponent cuerpo;
     public Material materialNegativo;
     public List<ModelComponent> modelos = new List<ModelComponent> { };
 
@@ -20,6 +22,7 @@ public class ElementoCreación : StartupScript
     private Vector3 posiciónInicial;
     private Quaternion rotaciónInicial;
     private Vector3 posiciónFortaleza;
+    private List<string> colisiones;
 
     private Dictionary<string, MaterialInstance> materiales;
 
@@ -28,9 +31,9 @@ public class ElementoCreación : StartupScript
         // Obtiene último dígito de la entidad
         número = Entity.Name[^1].ToString();
 
-        cuerpo.Collisions.CollectionChanged += CalcularColisiones;
         posiciónInicial = ObtenerPosición();
         rotaciónInicial = ObtenerRotación();
+        colisiones = new List<string>();
 
         // Obtiene materiales (Deben estar marcados en instancia, no modelos)
         materiales = new Dictionary<string, MaterialInstance>();
@@ -45,7 +48,19 @@ public class ElementoCreación : StartupScript
         }
     }
 
-    private void CalcularColisiones(object sender, TrackingCollectionChangedEventArgs args)
+    void IContactHandler.OnStartedTouching<TManifold>(Contacts<TManifold> contactos)
+    {
+        colisiones.Add(contactos.Other.Entity.Name);
+        CalcularColisiones();
+    }
+
+    void IContactHandler.OnStoppedTouching<TManifold>(Contacts<TManifold> contactos)
+    {
+        colisiones.Remove(contactos.Other.Entity.Name);
+        CalcularColisiones();
+    }
+
+    private void CalcularColisiones()
     {
         // Solo marca el bloque actual
         if (!moviendo)
@@ -100,11 +115,9 @@ public class ElementoCreación : StartupScript
 
     public bool EsPosibleColocar()
     {
-        var colisionesSinBase = cuerpo.Collisions.Where(o => !o.ColliderA.Entity.Name.Contains("Sensor") &&
-                                                             !o.ColliderB.Entity.Name.Contains("Sensor") &&
-                                                             !o.ColliderA.Entity.Name.Contains("Fortaleza") &&
-                                                             !o.ColliderB.Entity.Name.Contains("Fortaleza")).ToArray();
-        return (colisionesSinBase.Length <= 0);
+        var colisionesSinBase = colisiones.Count(o => !o.Contains("Sensor") &&
+                                                      !o.Contains("Límite"));
+        return colisionesSinBase <= 0;
     }
 
     public void AsignarFortaleza(Vector3 fortaleza)

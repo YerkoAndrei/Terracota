@@ -1,21 +1,32 @@
 ﻿using Stride.Engine;
-using Stride.Physics;
+using Stride.BepuPhysics.Definitions.Contacts;
 using Stride.Core.Mathematics;
 
 namespace Terracota;
 
 using static Constantes;
 
-public class ControladorSensor : StartupScript
+public class ControladorSensor : StartupScript, IContactHandler
 {
-    public List<RigidbodyComponent> sensores = new List<RigidbodyComponent> { };
+    public bool NoContactResponse => true;
+    public List<ElementoSensor> sensores = new List<ElementoSensor> { };
 
-    private RigidbodyComponent cuerpo;
     private TipoBloque tipoBloqueActual;
+    private List<string> colisiones;
 
     public override void Start()
     {
-        cuerpo = Entity.Get<RigidbodyComponent>();
+        colisiones = new List<string>();
+    }
+
+    void IContactHandler.OnStartedTouching<TManifold>(Contacts<TManifold> contactos)
+    {
+        colisiones.Add(contactos.Other.Entity.Name);
+    }
+
+    void IContactHandler.OnStoppedTouching<TManifold>(Contacts<TManifold> contactos)
+    {
+        colisiones.Remove(contactos.Other.Entity.Name);
     }
 
     public void ActualizarPosición(Vector3 nuevaPosición)
@@ -31,23 +42,23 @@ public class ControladorSensor : StartupScript
             return 0;
 
         // Si bloque toca Estatua, también 0
-        if (sensores[0].Collisions.Where(o => (o.ColliderA.Entity.GetParent().Get<ElementoCreación>() != null && o.ColliderA.Entity.GetParent().Get<ElementoCreación>().tipoBloque == TipoBloque.estatua) ||
-                                              (o.ColliderB.Entity.GetParent().Get<ElementoCreación>() != null && o.ColliderB.Entity.GetParent().Get<ElementoCreación>().tipoBloque == TipoBloque.estatua)).ToArray().Length > 0)
+        if (sensores[0].ObtenerColisiones().Where(o => (o.GetParent().Get<ElementoCreación>() != null && o.GetParent().Get<ElementoCreación>().tipoBloque == TipoBloque.estatua) ||
+                                              (o.GetParent().Get<ElementoCreación>() != null && o.GetParent().Get<ElementoCreación>().tipoBloque == TipoBloque.estatua)).ToArray().Length > 0)
             return 0;
 
         // Controla posiciones
-        if (sensores[2].Collisions.Count > 1 && sensores[3].Collisions.Count == 0)
+        if (sensores[2].ObtenerColisiones().Count > 1 && sensores[3].ObtenerColisiones().Count == 0)
             return VerificarSuelo(bloqueActual, 3);
-        if (sensores[1].Collisions.Count > 1 && sensores[2].Collisions.Count == 0)
+        if (sensores[1].ObtenerColisiones().Count > 1 && sensores[2].ObtenerColisiones().Count == 0)
             return VerificarSuelo(bloqueActual, 2);
-        if (sensores[0].Collisions.Count > 1 && sensores[1].Collisions.Count == 0)
+        if (sensores[0].ObtenerColisiones().Count > 1 && sensores[1].ObtenerColisiones().Count == 0)
             return VerificarSuelo(bloqueActual, 1);
 
-        if (sensores[2].Collisions.Count > 0 && sensores[3].Collisions.Count > 0)
+        if (sensores[2].ObtenerColisiones().Count > 0 && sensores[3].ObtenerColisiones().Count > 0)
             return VerificarSuelo(bloqueActual, 3);
-        if (sensores[1].Collisions.Count > 0 && sensores[2].Collisions.Count > 0)
+        if (sensores[1].ObtenerColisiones().Count > 0 && sensores[2].ObtenerColisiones().Count > 0)
             return VerificarSuelo(bloqueActual, 2);
-        if (sensores[0].Collisions.Count > 0 && sensores[1].Collisions.Count > 0)
+        if (sensores[0].ObtenerColisiones().Count > 0 && sensores[1].ObtenerColisiones().Count > 0)
             return VerificarSuelo(bloqueActual, 1);
 
         return 0;
@@ -56,10 +67,10 @@ public class ControladorSensor : StartupScript
     public int VerificarSuelo(Entity bloqueActual, int altura)
     {
         // Revisa colisiones, excepto bloque actual, para forzar altura actual
-        var colisiones0 = sensores[0].Collisions.Where(o => o.ColliderA.Entity.GetParent() != bloqueActual && o.ColliderB.Entity.GetParent() != bloqueActual).ToArray();
-        var colisiones1 = sensores[1].Collisions.Where(o => o.ColliderA.Entity.GetParent() != bloqueActual && o.ColliderB.Entity.GetParent() != bloqueActual).ToArray();
-        var colisiones2 = sensores[2].Collisions.Where(o => o.ColliderA.Entity.GetParent() != bloqueActual && o.ColliderB.Entity.GetParent() != bloqueActual).ToArray();
-        var colisiones3 = sensores[3].Collisions.Where(o => o.ColliderA.Entity.GetParent() != bloqueActual && o.ColliderB.Entity.GetParent() != bloqueActual).ToArray();
+        var colisiones0 = sensores[0].ObtenerColisiones().Where(o => o.GetParent() != bloqueActual && o.GetParent() != bloqueActual).ToArray();
+        var colisiones1 = sensores[1].ObtenerColisiones().Where(o => o.GetParent() != bloqueActual && o.GetParent() != bloqueActual).ToArray();
+        var colisiones2 = sensores[2].ObtenerColisiones().Where(o => o.GetParent() != bloqueActual && o.GetParent() != bloqueActual).ToArray();
+        var colisiones3 = sensores[3].ObtenerColisiones().Where(o => o.GetParent() != bloqueActual && o.GetParent() != bloqueActual).ToArray();
 
         // ¿Optimizar?
         if (colisiones0.Length == 0)
@@ -94,7 +105,7 @@ public class ControladorSensor : StartupScript
 
     public bool EsPosibleColocar()
     {
-        return !(cuerpo.Collisions.Count(o => o.ColliderA.Entity.Name.Contains("Límite") || o.ColliderB.Entity.Name.Contains("Límite")) > 0);
+        return colisiones.Count(o => o.Contains("Límite")) <= 0;
     }
 
     public void Rotar(float rotación)

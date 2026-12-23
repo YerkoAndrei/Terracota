@@ -39,6 +39,8 @@ public static class Utilidades
     // Layer 1          Bolas y metralla
     // Layer 2          Cajas y estatuas
     // Layer 3          Activadores
+    // Layer 4          Bloques creación
+    // Layer 5          Límites creación
 
     public static float RangoAleatorio(float min, float max)
     {
