@@ -21,6 +21,9 @@ public class SistemaMemoria : StartupScript
 
     public override void Start()
     {
+        if (!ObtenerExistenciaArchivo())
+            EstablecerConfiguraciónPredeterminada(0, 0);
+
         EstablecerRutas();
     }
 

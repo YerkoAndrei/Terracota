@@ -130,6 +130,7 @@ public class InterfazOpciones : StartupScript
         sliderEfectos.Value = float.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.volumenEfectos), CultureInfo.InvariantCulture);
 
         // Actualiza gráficos
+        ActualizaVsync(bool.Parse(SistemaMemoria.ObtenerConfiguración(Configuraciones.vSync)));
         ActualizaGráficos((Calidades)Enum.Parse(typeof(Calidades), SistemaMemoria.ObtenerConfiguración(Configuraciones.gráficos)));
         ActualizaSombras();
 
@@ -289,14 +290,35 @@ public class InterfazOpciones : StartupScript
             return;
 
         SistemaMemoria.GuardarConfiguración(Configuraciones.vSync, activo.ToString());
+        ActualizaVsync(activo);
+        BloquearVSync(activo);
+        MostrarResoluciones(false);
+    }
 
+    private void ActualizaVsync(bool activo)
+    {
         var juego = Game as Game;
         juego.IsDrawDesynchronized = activo;
         juego.GraphicsDeviceManager.SynchronizeWithVerticalRetrace = !activo;
         juego.GraphicsDeviceManager.ApplyChanges();
+    }
 
-        BloquearVSync(activo);
-        MostrarResoluciones(false);
+    private void EnClicFPSFijo(float objetivo)
+    {
+        // PENDIENTE: 
+        if (animando)
+            return;
+
+        // PENDIENTE: otroo método
+        //instancia.Game.Window.FullscreenIsBorderlessWindow = true;
+
+        //SistemaMemoria.GuardarConfiguración(Configuraciones.vSync, activo.ToString());
+
+        Game.IsFixedTimeStep = objetivo > 0;
+        Game.TargetElapsedTime = TimeSpan.FromSeconds(1f / objetivo);
+
+        //BloquearVSync(activo);
+        //MostrarResoluciones(false);
     }
 
     private void EnClicSombras(Calidades nivel)
