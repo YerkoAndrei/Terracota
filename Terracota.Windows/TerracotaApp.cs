@@ -9,8 +9,6 @@ namespace Terracota
         {
             using (var game = new Game())
             {
-                var vSync = false;
-
                 // Primer inicio
                 if (!SistemaMemoria.ObtenerExistenciaArchivo())
                 {
@@ -19,13 +17,6 @@ namespace Terracota
                     var ancho = (int)SystemParameters.FullPrimaryScreenWidth;
                     SistemaMemoria.EstablecerConfiguraciónPredeterminada(ancho, alto);
                 }
-                else
-                    vSync = bool.Parse(SistemaMemoria.ObtenerConfiguración(Constantes.Configuraciones.vSync));
-
-                // vSync
-                game.IsDrawDesynchronized = !vSync;
-                game.GraphicsDeviceManager.SynchronizeWithVerticalRetrace = vSync;
-
                 game.Run();
             }
         }

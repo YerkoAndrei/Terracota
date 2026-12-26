@@ -289,6 +289,12 @@ public class InterfazOpciones : StartupScript
             return;
 
         SistemaMemoria.GuardarConfiguración(Configuraciones.vSync, activo.ToString());
+
+        var juego = Game as Game;
+        juego.IsDrawDesynchronized = activo;
+        juego.GraphicsDeviceManager.SynchronizeWithVerticalRetrace = !activo;
+        juego.GraphicsDeviceManager.ApplyChanges();
+
         BloquearVSync(activo);
         MostrarResoluciones(false);
     }
